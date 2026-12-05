@@ -1,138 +1,149 @@
-# Chad Weiske — Live Sound + Event Production (Astro Site Design Spec)
+# Chad Weiske — Audio Technology, Live Production & Applied Automation (Astro + R3F Design Spec)
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05 (Updated after scraping Linktree, 5 public Notion portfolios, and R3F examples)  
 **Target Directory:** `C:\Users\trave\chad-weiske`  
-**Stack:** Astro 5 (static output), Tailwind CSS v4, TypeScript, Vitest
+**Stack:** Astro 5 (static output + Content Collections), React 19 + React Three Fiber (`@react-three/fiber` + `@react-three/drei` + `three`), Tailwind CSS v4, `@astrojs/sitemap`, TypeScript, Vitest
 
 ---
 
-## 1. Purpose & Audience
+## 1. Purpose, Scraped Identity & Audience
 
-Build a fast, high-craft single-page Astro web application for **Chad Weiske** — a Dallas–Fort Worth-based Live Sound Engineer and Event Production Manager available for local and travel-based work.
+Build Chad Weiske's flagship web application unifying his entire professional and artistic ecosystem discovered from `https://linktr.ee/chadweiske` (`https://tr.ee/6vYVsWiF9F`) and his five public Notion pages:
 
-**Primary audience:** Venues, promoters, touring artists, event producers, corporate program leads, and organizers of technically complex live productions evaluating Chad for hire.
+- **Brand Identity:** `Chad Weiske` (`@chadweiske`) — **`audio technology / live production / applied automation`**
+- **Location:** Dallas–Fort Worth / North Texas (available for local, remote, and travel-based work)
+- **Direct Contact:** `chadweiske@gmail.com` · `https://tr.ee/6vYVsWiF9F` · `https://linktr.ee/chadweiske`
+- **Social & Streaming Profiles:**
+  - Instagram: `https://instagram.com/chadweiske`
+  - YouTube (Tech / Rig Rundowns): `https://www.youtube.com/channel/UCjstOrYA3OYT4rHNTboiVLA`
+  - YouTube (Artist Channel): `https://www.youtube.com/channel/UCqE-UlJP1KuxAP_zesyW4QQ`
+  - Spotify: `https://open.spotify.com/artist/54ATG48wbNiYHXNou0PtwF`
+  - Bandcamp: `https://chadweiske.bandcamp.com/`
+  - Apple Music: `https://music.apple.com/us/artist/chad-weiske/1362957270`
+  - Support: Buy Me a Coffee (`https://buymeacoffee.com/chadweiske`), Amazon Studio Wish List (`https://www.amazon.com/hz/wishlist/ls/2JBVVJJVA9K0W`)
+  - Studio Resources / Inventory: `https://tinyurl.com/mtw2e624`
 
-**Success criteria:**
-- Immediately communicates Chad's calm, direct, detail-aware, artist-respectful reputation (former Production Manager at Legacy Hall in North Texas).
-- Presents every provided section cleanly and faithfully without marketing fluff or visual gimmicks.
-- Converts visitors into well-structured inquiries via an interactive **Quote Brief Builder** that produces a ready-to-copy production brief alongside a direct handoff to Chad's contact hub (`https://tr.ee/6vYVsWiF9F`).
-- Easy for Chad to update copy, rates, or swap in personal photography from a single typed data file (`src/data/site.ts`).
+**Primary audiences:**
+1. Venues, promoters, touring artists, and event producers booking **Live Sound + Event Production** (the primary landing focus).
+2. Bands, artists, and visual-media teams hiring **Studio Production + Mixing**.
+3. Music-technology companies, synth/plugin builders, and founders hiring **Audio Software + Product UX** (backed by the **Synclavier Regen** case study).
+4. Clubs, listening rooms, festivals, and workshops booking **Chad Weiske (EPK / Live Electronic Performer)**.
 
 ---
 
-## 2. Visual System — Backstage Technical Editorial
+## 2. Visual System — Backstage Technical Editorial + Interactive 3D R3F Hero
 
-### 2.1 Color Tokens
+### 2.1 Color & Surface Tokens (Harmonized with Chad's High-Contrast Monochrome Portrait & Linktree)
+Chad's Linktree uses stark obsidian `#000000`, charcoal surfaces `#232323`, crisp white typography, and a high-contrast monochrome black-and-white portrait that melts naturally into `#000000`. We elevate that exact visual DNA with precision FOH lighting & hardware-synth accents:
+
 | Token | Hex / Value | Usage |
 | --- | --- | --- |
-| `--bg-canvas` | `#090A0D` | Primary page ground (deep matte obsidian) |
-| `--bg-surface` | `#111318` | Console-deck elevated cards & sections |
-| `--bg-elevated` | `#161920` | Interactive panels, inputs, highlighted rows |
-| `--border-subtle` | `rgba(255, 255, 255, 0.08)` | Architectural hairlines & dividers |
-| `--border-accent` | `rgba(229, 164, 59, 0.45)` | Active/focused card borders |
-| `--accent-amber` | `#E5A43B` | Primary tungsten stage-wash accent & primary CTA |
-| `--accent-amber-soft` | `#F4C16B` | Hover highlight & warm typographic emphasis |
-| `--signal-green` | `#34C77B` | Live availability LED dot & copy confirmation only |
-| `--text-primary` | `#F3F1EC` | Primary headings & emphasized text |
-| `--text-secondary` | `#A1A6B3` | Body copy & descriptions |
-| `--text-muted` | `#6C7280` | Technical channel indices & metadata labels |
+| `--bg-canvas` | `#07080A` | Primary obsidian ground (blends seamlessly with Chad's monochrome portrait & WebGL canvas) |
+| `--bg-surface` | `#101216` | Console-deck elevated cards & panels |
+| `--bg-elevated` | `#181B22` | Interactive controls, table rows, inputs |
+| `--border-subtle` | `rgba(255, 255, 255, 0.09)` | Architectural hairlines & technical grid dividers |
+| `--border-accent` | `rgba(229, 164, 59, 0.45)` | Active/focused borders |
+| `--accent-amber` | `#E5A43B` | Warm tungsten stage-wash & synthesizer LED amber |
+| `--accent-amber-soft` | `#F5C469` | Hover states & subtle typographic callouts |
+| `--signal-green` | `#34C77B` | Live availability LED & copy confirmation only |
+| `--text-primary` | `#F4F3EF` | Headlines & primary copy |
+| `--text-secondary` | `#A4A9B5` | Body descriptions |
+| `--text-muted` | `#6F7685` | Technical channel labels, indices, metadata |
 
 ### 2.2 Typography
-- **Display / Headings:** `Space Grotesk` (weights 500, 600, 700; tight `-0.03em` display tracking)
-- **Body:** `Inter` (weights 400, 500, 600; generous `1.65` line height)
-- **Technical Metadata / Rates / Brief Output:** `JetBrains Mono` (weights 400, 500)
-- Loaded cleanly via Google Fonts with `display=swap` and crisp system fallbacks.
+- **Display / Headings:** `Space Grotesk` (weights 500, 600, 700; tight `-0.03em` tracking)
+- **Body:** `Inter` (weights 400, 500, 600)
+- **Technical Metadata / Rates / Stage Rider / Brief Output:** `JetBrains Mono` (weights 400, 500)
 
-### 2.3 Bespoke Visuals & Swappable Media
-Two custom low-key dark atmospheric images are generated and stored in `public/images/` (and referenced solely in `src/data/site.ts` for one-line replacement later):
-1. `public/images/foh-console-hero.png` — Moody wide shot of a dark front-of-house live audio console with warm tungsten stage lighting in the background, heavily dark-vignetted for effortless text contrast.
-2. `public/images/venue-stage-rig.png` — Atmospheric wide shot of a live concert hall stage truss, warm tungsten wash, and PA line array rig in dramatic low-key lighting for the Credentials / Legacy Hall section.
+### 2.3 React Three Fiber (R3F) Interactive 3D Hero Centerpiece
+Built as an isolated React island (`src/components/three/AcousticStageCanvas.tsx`, hydrated with `client:idle`) using `three`, `@react-three/fiber`, and `@react-three/drei`:
+- **Procedural 3D Acoustic Resonance Field:** A dark metallic wireframe + specular harmonic wave plane driven by real-time layered sine synthesis, smoothly reacting to pointer movement.
+- **Modular Resonator Rings & Stage Lighting:** Floating concentric brushed-metal acoustic rings (`<Float>`) + subtle ambient particles (`<Sparkles>`) lit by warm tungsten amber key lights and cool studio rim lights — evoking FOH dispersion fields and hardware synthesis (Synclavier Regen / PolyBrute / modular).
+- **Interactive Pillar Mode Switcher:** Four lightweight console mode tabs overlaid on the hero (`01 LIVE SOUND`, `02 STUDIO / MIX`, `03 AUDIO TECH`, `04 PERFORMER`) that smoothly shift the 3D scene's harmonic wave frequency, ring velocity, and accent tint, while updating a concise contextual quick-link card.
+- **Performance & Accessibility Safeguards:**
+  - Zero external `.glb`/HDRI network fetches (100% procedural geometry + studio lights so nothing breaks offline or blocks LCP).
+  - Automatically respects `prefers-reduced-motion` (renders a calm static composition with animation disabled) plus a subtle `Pause / Play 3D` button.
+  - Graceful WebGL error boundary / canvas fallback to a bespoke obsidian-and-amber stage gradient if WebGL is unavailable.
 
-Subtle precision inline SVGs reinforce the live-production craft: horizontal calibration tick dividers, FOH channel badges (`CH 01`–`CH 05`), and a connected 3-stage lifecycle progression line (`01 Pre-Production → 02 Event Day → 03 Full Cycle`).
-
----
-
-## 3. Page Architecture & Content Sections
-
-All sections live on a single static page (`src/pages/index.astro`) wrapped in `src/layouts/BaseLayout.astro`:
-
-1. **`Header.astro`** — Sticky translucent obsidian top bar (`backdrop-blur`), `CHAD WEISKE` monogram/wordmark + `LIVE SOUND · PRODUCTION`, desktop jump navigation (`Services`, `Support`, `Background`, `Rates`, `Brief`), mobile jump drawer/menu toggle, and primary amber `Start a Conversation` button scrolling to `#brief`.
-2. **`Hero.astro`** — Full-bleed atmospheric backdrop with subtle vignette, emerald live-status badge (`BASED IN DALLAS–FORT WORTH · LOCAL & TRAVEL`), Chad Weiske identity eyebrow, `Live Sound + Event Production` H1, subtitle + opening promise, dual CTAs (`Build a Quick Inquiry` → `#brief` and `Direct Contact ↗` → `https://tr.ee/6vYVsWiF9F`), and the 3-column **At a Glance** advance-sheet bar (`Best Fit`, `Support Windows`, `For a Quote`).
-3. **`Philosophy.astro`** — Two-column editorial block pairing **What You Are Hiring For** (*"Production problems are rarely technical in isolation."*) with a framed **Working Style** dossier card (*"Direct, calm, detail-aware, and artist-respectful."*).
-4. **`Services.astro`** — 5-channel modular grid (`CH 01` Production Management, `CH 02` Show Advancing, `CH 03` Live Audio Engineering, `CH 04` Technical Coordination, `CH 05` Event-Day Execution). Desktop layout uses a balanced editorial bento grid (top 2 wider cards + bottom 3 cards) with concise scope tags extracted faithfully from the provided copy.
-5. **`SupportOptions.astro`** — 3-column lifecycle progression (`01 Pre-Production`, `02 Event Day`, `03 Full Cycle` with subtle amber highlight for end-to-end continuity). Each card presents Summary, **Outcome**, **Typical Deliverables**, and a `Select for Quote →` action that pre-selects the matching scope in the Quote Brief Builder (`Pre-Production` → `pre-production`, `Event Day` → `event-day-full`, `Full Cycle` → `full-cycle`) and scrolls smoothly to `#brief`.
-6. **`Credentials.astro`** — Asymmetric two-column layout:
-   - Left: **Selected Background** (highlighting Former Production Manager at Legacy Hall in North Texas plus the 3 additional background pillars) paired with the atmospheric `venue-stage-rig.png` frame.
-   - Right: **Selected Results** rendered as 4 crisp numbered proof cards (`01`–`04`).
-7. **`Rates.astro`** — Console-spec pricing table showing all 5 tiers (`$500`, `$450`, `$750`, `$1,250`, `Custom quote`). Each row is keyboard-accessible and clickable to pre-select that tier in `#brief`. Directly below: the exact additional-billing notice (overtime, rush bookings under 72 hours, travel outside DFW, lodging, per diem, crew labor, rentals, third-party vendor costs) and final-pricing factors.
-8. **`QuoteBuilder.astro`** — Combines **Start a Conversation** copy (*"Early-stage conversations are welcome..."*) with the interactive two-column **Quote Brief Builder**:
-   - **Inputs (all optional so early-stage leads feel zero friction):**
-     - Support Scope (`<select>` / segmented pills synced to the 5 rate tiers)
-     - Event Date (date input + free-text flexibility note, e.g. `"TBD / Fall 2026"` fallback via an optional date note or empty state)
-     - City or Venue (text input)
-     - Event Type (select: Concert, Festival, Touring Artist, Corporate Program, Private / Special Event, Technically Demanding One-Off, Still Taking Shape)
-     - Expected Scale (select: Intimate / Under 250, Mid-size / 250–1,000, Large / 1,000–3,000, Festival / 3,000+ or Multi-Stage, TBD)
-     - Budget Range (optional text input)
-     - Timeline & Notes (textarea)
-   - **Live Output Panel:**
-     - Displays selected scope & starting rate badge (e.g., `Starting at $1,250` or `Custom quote`).
-     - Displays non-blocking contextual advisories when applicable:
-       - **Rush window notice** if chosen date is within 72 hours of current time (`< 72h`).
-       - **Past date notice** if chosen date is in the past.
-       - **Travel notice** if city/venue is filled and does not match DFW metroplex areas.
-     - Crisp monospace plain-text inquiry brief preview formatted cleanly for email, DM, or text.
-     - Action buttons:
-       - **`Copy Inquiry Brief`** — Copies formatted text via `navigator.clipboard.writeText` with a `<textarea>` + `document.execCommand('copy')` fallback, toggling button state to emerald `Copied to Clipboard ✓` for 2.5 seconds (plus `aria-live="polite"` announcement).
-       - **`Open Contact Hub (tr.ee) ↗`** — Opens `https://tr.ee/6vYVsWiF9F` in a new tab (`target="_blank" rel="noopener noreferrer"`).
-       - **`Reset`** — Clears all fields back to defaults.
-9. **`Footer.astro`** — Compact colophon with Chad Weiske · Live Sound + Event Production · Dallas–Fort Worth · Direct contact link (`https://tr.ee/6vYVsWiF9F`) · Back to top.
+### 2.4 Real Media & Bespoke Assets
+- `public/images/chad-avatar.jpg` — Chad's real high-contrast monochrome portrait downloaded from his Linktree profile.
+- `public/images/foh-console-hero.png` & `public/images/venue-stage-rig.png` — Bespoke dark atmospheric FOH console and concert-venue stage-rig visuals generated for editorial depth and Open Graph previews, cleanly referenced in YAML so Chad can swap any photo in seconds.
 
 ---
 
-## 4. Module Boundaries & Data Flow
+## 3. Site Map & Page Architecture
 
+Multi-page static Astro site with shared `BaseLayout.astro`, persistent minimal header/footer, smooth anchor navigation, and Astro View Transitions (`<ClientRouter />`):
+
+| Route | Content Source | Focus |
+| --- | --- | --- |
+| `/` | `src/content/pages/home.yaml` | **Flagship Home + Live Sound & Event Production:** Interactive R3F 3D Hero, At a Glance, What You Are Hiring For + Working Style, 5 Live Sound Services (`CH 01–05`), 3 Support Options (`Pre-Production`, `Event Day`, `Full Cycle`), Legacy Hall Background & Results, Live Sound Rates, Cross-Discipline Directory Cards (linking to `/studio`, `/audio-tech`, `/epk`), and the interactive **Quote & Booking Brief Builder** (`#brief`). |
+| `/studio` | `src/content/pages/studio.yaml` | **Studio Production + Mixing:** Hardware-led production (Elektron, Hapax, PolyBrute, GR-1, modular, StudioLive 32R, REAPER), 6 studio capabilities, best-fit checklist, remote deliverables, 11-row transparent rate table, booking terms, Studio Resources link (`https://tinyurl.com/mtw2e624`), and direct jump to `#brief` pre-set to Studio Production / Mixing. |
+| `/audio-tech` | `src/content/pages/audio-tech.yaml` | **Audio Software + Product UX & Synclavier Regen Case Study:** Full 5 contribution areas, musician-centered product philosophy, complete **Synclavier Regen — Product + Systems Work** case study (firmware/system analysis, oscillator & modulation workflows, MIDI clock/timing, delay-system behavior, investor/product demos & docs, engagement note), and direct consultation CTA. |
+| `/epk` | `src/content/pages/epk.yaml` | **EPK / Press Kit & Live Electronic Performer:** Chad's portrait + artist bio, 4 live hardware performance formats (lengths & room fits), full discography & streaming links (Spotify, Bandcamp, Apple Music, YouTube + *"Spring Breakdown"*), production/engineering credits (`Wilt by Wavr`, `spoooky by black outfit`, `2 PEACH-INDO PODCAST`), **Performance Technical Summary / Stage Rider** (footprint, power, IEM/DI, changeover times, laptop-free rig), and embedded/linked **Watch Videos + Rig Rundowns** (`Q3gwEbDGzNU`) & performance playlists. |
+| `/links` | `src/content/links/hub.yaml` | **Self-Hosted Links Hub:** Clean, fast obsidian Linktree-style hub mirroring all 5 groups from `linktr.ee/chadweiske` (Work With Me, Selected Technical Work, Music, Watch / Live Systems, Support The Work) on Chad's own site. |
+
+---
+
+## 4. Easy Content & SEO Maintenance System
+
+Designed so Chad (or any collaborator) can update copy, rates, releases, links, images, or SEO metadata without touching `.astro` or `.tsx` code:
+
+### 4.1 Zod-Validated Astro Content Collections (`src/content.config.ts`)
 ```text
-src/
-├── data/
-│   └── site.ts              # Single typed source of truth (copy, services, rates, media paths, contact URL)
-├── lib/
-│   ├── brief.ts             # Pure TypeScript: QuoteBriefInput types, isRushBooking, isLikelyOutsideDfw, formatQuoteBrief
-│   └── brief.test.ts        # Vitest unit tests for brief.ts
-├── styles/
-│   └── global.css           # Tailwind v4 @import + @theme tokens + custom console grid/motion styles
-├── layouts/
-│   └── BaseLayout.astro     # HTML shell, SEO/OG meta tags, font links, reduced-motion support
-├── components/
-│   ├── Header.astro
-│   ├── Hero.astro
-│   ├── Philosophy.astro
-│   ├── Services.astro
-│   ├── SupportOptions.astro
-│   ├── Credentials.astro
-│   ├── Rates.astro
-│   ├── QuoteBuilder.astro   # Contains scoped client <script> importing from ../lib/brief
-│   └── Footer.astro
-└── pages/
-    └── index.astro          # Composes sections using src/data/site.ts
+src/content/
+├── site/
+│   └── global.yaml          # Brand, bio, email, Linktree, socials, avatar, default SEO, JSON-LD Person config
+├── pages/
+│   ├── home.yaml            # Home + Live Sound & Event Production + per-page SEO block
+│   ├── studio.yaml          # Studio Production + Mixing + per-page SEO block
+│   ├── audio-tech.yaml      # Audio Software UX + Synclavier Regen Case Study + per-page SEO block
+│   └── epk.yaml             # EPK, Discography, Credits, Tech Rider, Video Embeds + per-page SEO block
+└── links/
+    └── hub.yaml             # All grouped links for /links + per-page SEO block
 ```
+Every YAML file starts with an explicit, self-documenting `seo:` block:
+```yaml
+seo:
+  title: "..."
+  description: "..."
+  canonicalPath: "/studio"
+  ogImage: "/images/foh-console-hero.png"
+  ogType: "website"
+  keywords: ["..."]
+  noindex: false
+```
+At build time, Astro validates every file against strict Zod schemas in `src/content.config.ts` and throws clear line-level errors if a required field is missing or malformed.
 
-**Cross-section interaction (no global framework store needed):**
-- `SupportOptions.astro` and `Rates.astro` buttons emit a small typed custom DOM event (`chad:select-scope` with `{ detail: { tierId } }`) and scroll smoothly to `#brief`.
-- `QuoteBuilder.astro`'s client script listens for `chad:select-scope`, updates the Support Scope control, re-renders the live brief via `formatQuoteBrief()`, and briefly highlights the brief preview border in warm amber.
+### 4.2 Production SEO & Structured Data Layer
+- **`src/lib/seo.ts`** (pure TypeScript, unit-tested):
+  - `resolvePageSeo(site, pageSeo, siteUrl)` — computes canonical URL, absolute OG image URL, formatted title, robots directive, and meta keywords.
+  - `buildJsonLdGraph(site, pageMeta)` — generates clean Schema.org JSON-LD (`Person` with `sameAs` links, `ProfessionalService` with `areaServed: Dallas-Fort Worth`, `Service` / `Offer` catalog, `MusicGroup` / `MusicAlbum` on `/epk`, and `BreadcrumbList`).
+- **`src/components/SEOHead.astro`** — renders all meta tags, Open Graph, Twitter Card (`summary_large_image`), canonical `<link>`, sitemap `<link>`, and serialized JSON-LD `<script type="application/ld+json">`.
+- **`@astrojs/sitemap`** — auto-generates `/sitemap-index.xml` on build (configured with `site` URL in `astro.config.mjs`, easy to change in one line when deploying to a custom domain).
+- **`public/robots.txt`** & **`public/llms.txt`** — crawler directives + structured AI-readable profile of Chad's services, rates, and links.
+- **`CONTENT_AND_SEO_GUIDE.md`** — plain-English maintenance handbook in the repo root explaining exactly which file to edit for rates, copy, photos, releases, domain, and SEO tags.
 
 ---
 
-## 5. Error Handling, Accessibility & Progressive Enhancement
+## 5. Interactive Quote & Booking Brief Builder (`QuoteBuilder.astro`)
 
-- **No-JS resilience:** All editorial sections, rates, credentials, and direct `https://tr.ee/6vYVsWiF9F` links render as pure static HTML with zero JavaScript required.
-- **Clipboard fallback:** If `navigator.clipboard` fails (e.g., restricted context), fall back to hidden `<textarea>` selection; if that also fails, show a clear inline hint to select & copy the preview text directly.
-- **Accessibility:** Semantic landmarks (`<header>`, `<main>`, `<section>`, `<footer>`), single `<h1>`, skip-to-content link, visible amber `:focus-visible` rings, `aria-live="polite"` status feedback for copy/scope updates, WCAG AA/AAA text contrast against `#090A0D` / `#111318`, and `@media (prefers-reduced-motion: reduce)` disabling smooth-scroll and reveal transitions.
-- **Image fallbacks:** Containers carry rich obsidian-to-amber CSS gradients underneath `<img>` elements so pages still look crisp even if an image loads slowly or is replaced.
+Unifies Chad's exact Linktree booking form (`#554119063`) with the Live Sound & Studio rate tables:
+- **Inquiry Type** (all 8 exact options from Chad's Linktree form, defaulting to `Live Sound / Event Production`, also supporting URL query param `?inquiry=studio|audio-tech|epk` or custom event `chad:select-scope` from Support Options / Rates rows).
+- **Dynamic Scope / Starting Rate Selector:** Shows the 5 Live Sound tiers when `Live Sound / Event Production` is active, or the Studio rate highlights when `Studio Production / Mixing` is active.
+- **Fields:** Name, Email, Organization / Venue, Event Date / Timeframe, City / Location, Expected Scale, Budget Range, and Message / Notes (all optional for brief generation so early-stage leads aren't blocked).
+- **Smart Live Preview (`src/lib/brief.ts`):**
+  - Displays starting rate + automatic non-blocking advisories (`< 72 hour rush booking`, `past date`, `outside DFW travel/lodging note`).
+  - Renders a crisp monospace inquiry summary + Chad's actual response-time expectation (`"Responses typically within 2–3 business days."`).
+  - **Three instant handoff actions:**
+    1. **`Copy Inquiry Brief`** (Clipboard API + `<textarea>` fallback + emerald confirmation + `aria-live="polite"`).
+    2. **`Email Chad Directly`** (`mailto:chadweiske@gmail.com?subject=...&body=...` pre-populated with the formatted brief!).
+    3. **`Open Linktree Booking Form ↗`** (`https://tr.ee/6vYVsWiF9F`).
 
 ---
 
 ## 6. Verification Plan
 
-1. **Unit tests (`npm test`):** Vitest suite covering `src/lib/brief.ts` (all 5 rate tiers, early-stage empty input, 72-hour rush detection boundary, past-date handling, DFW vs. out-of-DFW travel hint, and formatted text output).
-2. **Type check & Production Build (`npm run check && npm run build`):** `astro check` (TypeScript + `.astro` strict checking) and static production build with zero errors or warnings.
-3. **Live Browser Verification:** Launch `astro preview`, inspect the live site in a real browser across desktop (`1440×900`) and mobile (`390×844`) viewports, verify zero console/network errors, verify clicking Support Options / Rate rows pre-populates the Quote Brief Builder, verify rush/travel advisories and Copy button behavior, and visually inspect screenshots for layout polish and contrast.
+1. **Unit Tests (`npm test`):** Vitest suite covering `src/lib/brief.ts` (all inquiry types, Live Sound & Studio rate presets, 72h rush boundary, past date, DFW vs. out-of-DFW travel flag, `mailto:` URL generation) AND `src/lib/seo.ts` (canonical resolution, title formatting, noindex robots tag, JSON-LD `Person`/`Service`/`BreadcrumbList` generation).
+2. **Type Check & Production Build (`npm run check && npm run build`):** `astro check` (Zod content schemas + `.astro` + React/TSX strict TypeScript) and full static production build including sitemap generation with zero errors.
+3. **Live Browser Verification:** Start `astro preview`, verify `/`, `/studio`, `/audio-tech`, `/epk`, and `/links` in a real browser across desktop (`1440×900`) and mobile (`390×844`), confirm the R3F 3D canvas renders smoothly with zero WebGL/console/network errors, test interactive 3D mode switching, test Quote Brief Builder pre-selection + copy + `mailto:` link, inspect JSON-LD & meta tags in the DOM, and visually review screenshots of every key section.
