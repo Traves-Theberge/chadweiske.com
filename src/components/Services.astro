@@ -95,10 +95,11 @@ function slugify(text: string): string {
     if (!hash || !hash.startsWith('#service-')) return;
     const el = document.querySelector(hash);
     if (el instanceof HTMLDetailsElement) {
-      el.open = true;
+      el.parentElement?.querySelectorAll('details').forEach((d) => {
+        d.open = d === el;
+      });
     }
   }
   openTargetedService();
   window.addEventListener('hashchange', openTargetedService);
-  document.addEventListener('astro:after-swap', openTargetedService);
 </script>

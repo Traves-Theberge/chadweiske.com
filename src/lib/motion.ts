@@ -7,12 +7,37 @@ export function teardownMotion(): void {
   observer = null;
 }
 
-/**
- * Lightweight, zero-lag motion controller.
- * - Uses native browser scrolling (zero inertial scroll lag or scroll hijacking).
- * - Uses native IntersectionObserver for crisp, fast reveals (< 350ms).
- * - Handles same-page hash clicks cleanly so every link lands on its exact target.
- */
+function scrollToHashTarget(hash: string, smooth: boolean): boolean {
+  if (!hash || hash === '#') return false;
+  const target = document.querySelector<HTMLElement>(hash);
+  if (!target) return false;
+
+  // If targeting a specific expandable service row, open it and close siblings BEFORE calculating scroll offset
+  if (target instanceof HTMLDetailsElement) {
+    const parent = target.parentElement;
+    if (parent) {
+      parent.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => {
+        d.open = d === target;
+      });
+    } else {
+      target.open = true;
+    }
+  }
+
+  // Exact offset accounting for floating header (top-4 + h-14 = 72px + 20px breathing room)
+  const HEADER_OFFSET = 92;
+  const top = Math.max(
+    0,
+    Math.round(target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET),
+  );
+
+  window.scrollTo({
+    top,
+    behavior: smooth ? 'smooth' : 'auto',
+  });
+  return true;
+}
+
 export function initMotion(): void {
   if (typeof window === 'undefined') return;
   teardownMotion();
@@ -21,7 +46,7 @@ export function initMotion(): void {
     '(prefers-reduced-motion: reduce)',
   ).matches;
 
-  // Fast, crisp reveal on scroll without hiding above-the-fold content
+  // Lightweight IntersectionObserver reveals
   const revealNodes = Array.from(
     document.querySelectorAll<HTMLElement>('[data-reveal]'),
   );
@@ -36,12 +61,12 @@ export function initMotion(): void {
           }
         }
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.02 },
     );
 
     for (const el of revealNodes) {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
+      if (rect.top < window.innerHeight * 0.98) {
         el.classList.add('is-visible');
       } else {
         el.classList.add('reveal-item');
@@ -50,7 +75,14 @@ export function initMotion(): void {
     }
   }
 
-  // Ensure same-page "/#hash" links scroll immediately without full reload
+  // Handle initial hash if page loaded with #service-... or #brief
+  if (window.location.hash) {
+    requestAnimationFrame(() => {
+      scrollToHashTarget(window.location.hash, false);
+    });
+  }
+
+  // Deterministic click handler for all same-page hash anchors (e.g. #services, /#brief, #service-live-audio-engineering)
   document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const url = new URL(link.href, window.location.origin);
@@ -60,22 +92,13 @@ export function initMotion(): void {
           window.location.pathname.replace(/\/+$/, '');
       if (!samePage || !url.hash) return;
 
-      const target = document.querySelector(url.hash);
-      if (!target) return;
-      e.preventDefault();
-
-      if (target instanceof HTMLDetailsElement) {
-        target.open = true;
-      }
-
-      target.scrollIntoView({
-        behavior: prefersReduced ? 'auto' : 'smooth',
-        block: 'start',
-      });
-      history.replaceState(null, '', url.hash);
-
-      if (studioAudio.isRunning()) {
-        studioAudio.playClick(600);
+      const handled = scrollToHashTarget(url.hash, !prefersReduced);
+      if (handled) {
+        e.preventDefault();
+        history.replaceState(null, '', url.hash);
+        if (studioAudio.isRunning()) {
+          studioAudio.playClick(600);
+        }
       }
     });
   });

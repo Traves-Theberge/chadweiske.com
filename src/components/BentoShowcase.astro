@@ -25,12 +25,12 @@ const {
 ---
 
 <section class="bg-[#E6E5DD] px-4 py-6 sm:px-6 lg:px-8">
-  <div class="mx-auto max-w-[1440px] space-y-4" data-reveal-group>
-    <!-- ROW 1: 4-Column Sonar Editorial Bento Grid (exact ref_sonar_music.png top row) -->
+  <div class="mx-auto max-w-[1440px] space-y-4">
+    <!-- ROW 1: 4-Column Sonar Editorial Bento Grid (each tile goes to its own exact destination) -->
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Tile 1: Media Card -> Services -->
+      <!-- Tile 1 -> Opens & scrolls directly to CH 03 Live Audio Engineering -->
       <a
-        href="#services"
+        href="#service-live-audio-engineering"
         data-reveal
         class="sonar-media-card group flex aspect-[4/3] flex-col justify-end p-5 text-[#F3F2EC]"
       >
@@ -47,12 +47,12 @@ const {
         <div class="relative z-10">
           <p class="type-condensed text-3xl leading-none">LIVE SOUND</p>
           <p class="mt-1 font-mono text-[10px] tracking-[0.16em] text-[#E6E5DD]/80 uppercase">
-            FOH · MONITORS · ADVANCING
+            FOH · MONITORS · STAGE AUDIO →
           </p>
         </div>
       </a>
 
-      <!-- Tile 2: Dashed Monumental Index Card (exact Sonar "ADVERTISING (12) / 02" tile) -->
+      <!-- Tile 2 -> Scrolls directly to full 02 / Capabilities section -->
       <a
         href="#services"
         data-reveal
@@ -76,7 +76,7 @@ const {
         </div>
       </a>
 
-      <!-- Tile 3: Media Card -> Legacy Hall & Results -->
+      <!-- Tile 3 -> Scrolls directly to 04 / Selected Background (Legacy Hall) -->
       <a
         href="#background"
         data-reveal
@@ -95,37 +95,45 @@ const {
         <div class="relative z-10">
           <p class="type-condensed text-3xl leading-none">LEGACY HALL</p>
           <p class="mt-1 font-mono text-[10px] tracking-[0.16em] text-[#E6E5DD]/80 uppercase">
-            FORMER PRODUCTION MANAGER
+            TRACK RECORD &amp; RESULTS →
           </p>
         </div>
       </a>
 
-      <!-- Tile 4: Solid Ink Card -> Studio + Synclavier -->
-      <a
-        href="/studio"
+      <!-- Tile 4 -> Direct split links to /studio and /audio-tech#synclavier -->
+      <div
         data-reveal
-        class="sonar-tile-solid group flex aspect-[4/3] flex-col justify-between p-5"
+        class="sonar-tile-solid flex aspect-[4/3] flex-col justify-between p-5"
       >
         <div class="flex items-start justify-between">
-          <span class="font-mono text-[10px] tracking-[0.16em] text-[#E5A43B] uppercase">
-            STUDIO + AUDIO TECH
-          </span>
-          <span class="font-mono text-[10px] text-[#E6E5DD]/60">02 / 03</span>
+          <a
+            href="/studio"
+            class="font-mono text-[10px] tracking-[0.16em] text-[#E5A43B] uppercase transition hover:underline"
+          >
+            STUDIO PAGE ↗
+          </a>
+          <a
+            href="/audio-tech#synclavier"
+            class="font-mono text-[10px] tracking-[0.12em] text-[#E6E5DD]/75 uppercase transition hover:text-[#E5A43B]"
+          >
+            SYNCLAVIER ↗
+          </a>
         </div>
         <div>
-          <p class="type-condensed text-3xl leading-none text-[#E6E5DD]">
-            STUDIO + SYNTHS
-          </p>
-          <p class="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#E6E5DD]/70 uppercase">
-            ELEKTRON · REAPER · SYNCLAVIER REGEN
-          </p>
+          <a href="/studio" class="group block">
+            <p class="type-condensed text-3xl leading-none text-[#E6E5DD] transition group-hover:text-[#E5A43B]">
+              STUDIO + MIXING
+            </p>
+            <p class="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#E6E5DD]/75 uppercase">
+              ELEKTRON · REAPER · GEAR LIST →
+            </p>
+          </a>
         </div>
-      </a>
+      </div>
     </div>
 
-    <!-- ROW 2: Asymmetric Craft Manifesto + Monochrome Portrait + Bio Tile (exact ref_sonar_music.png bottom row!) -->
+    <!-- ROW 2: Asymmetric Craft Manifesto + Monochrome Portrait + Bio Tile -->
     <div class="grid gap-4 lg:grid-cols-12">
-      <!-- Left 7 cols: The Craft Dashed Editorial Panel -->
       <article
         data-reveal
         class="sonar-tile flex flex-col justify-between p-8 text-center sm:p-12 lg:col-span-7"
@@ -157,7 +165,6 @@ const {
         </div>
       </article>
 
-      <!-- Middle 2.5 cols -> 3 cols: Chad's Real High-Contrast Monochrome Portrait -->
       <div
         data-reveal
         class="sonar-media-card min-h-[340px] lg:col-span-3"
@@ -170,7 +177,6 @@ const {
         />
       </div>
 
-      <!-- Right 2 cols: Senior Production Manager Profile Card (exact "ANDY STEWART" Sonar card!) -->
       <aside
         data-reveal
         class="sonar-tile flex flex-col items-center justify-between p-6 text-center sm:p-7 lg:col-span-2"
@@ -189,7 +195,7 @@ const {
         </div>
 
         <a href="/epk" class="sonar-cta text-[#181618]">
-          <span class="sonar-cta-text">Explore</span>
+          <span class="sonar-cta-text">Explore EPK</span>
           <span class="sonar-cta-circle" aria-hidden="true">
             <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
           </span>
