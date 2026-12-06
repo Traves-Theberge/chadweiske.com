@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const siteEntry = await getEntry('site', 'global');
@@ -51,7 +51,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <a href="/?inquiry=studio#brief" class="sonar-cta text-[#181618]">
             <span class="sonar-cta-text">Start a Studio Project</span>
             <span class="sonar-cta-circle" aria-hidden="true">
-              <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+              <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
             </span>
           </a>
           <a href="#gear" class="font-mono text-xs tracking-[0.12em] text-[#434043] uppercase underline decoration-dashed underline-offset-4 hover:text-[#181618]">
@@ -64,7 +64,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             class="inline-flex items-center gap-1 font-mono text-xs tracking-[0.12em] text-[#434043] uppercase hover:text-[#181618]"
           >
             <span>{studio.hero.resourcesLabel}</span>
-            <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
           </a>
         </div>
       </div>
@@ -190,7 +190,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <a href="/?inquiry=studio#brief" class="sonar-cta shrink-0 text-[#E6E5DD]">
             <span class="sonar-cta-text">Build Studio Inquiry</span>
             <span class="sonar-cta-circle" aria-hidden="true">
-              <ArrowRight class="h-3 w-3 text-[#181618]" />
+              <Icon name="arrow-right" class="h-3 w-3 text-[#181618]" />
             </span>
           </a>
         </div>

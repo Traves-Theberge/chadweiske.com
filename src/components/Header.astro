@@ -1,5 +1,5 @@
 ---
-import { Menu, X } from '@lucide/astro';
+import Icon from './Icon.astro';
 
 interface NavItem {
   label: string;
@@ -91,8 +91,8 @@ function isActive(href: string, current: string): boolean {
         aria-controls="mobile-nav-drawer"
         aria-label="Toggle navigation menu"
       >
-        <Menu id="mobile-icon-open" class="h-4 w-4" aria-hidden="true" />
-        <X id="mobile-icon-close" class="hidden h-4 w-4" aria-hidden="true" />
+        <span id="mobile-icon-open"><Icon name="menu" class="h-4 w-4" /></span>
+        <span id="mobile-icon-close" class="hidden"><Icon name="x" class="h-4 w-4" /></span>
       </button>
     </div>
   </div>

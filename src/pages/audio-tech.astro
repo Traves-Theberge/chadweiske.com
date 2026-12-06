@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const siteEntry = await getEntry('site', 'global');
@@ -52,7 +52,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <a href="#synclavier" class="sonar-cta text-[#181618]">
             <span class="sonar-cta-text">Synclavier Regen Case Study</span>
             <span class="sonar-cta-circle" aria-hidden="true">
-              <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+              <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
             </span>
           </a>
           <a
@@ -83,7 +83,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-dashed border-[#E6E5DD]/45 px-4 py-2 font-mono text-[11px] tracking-wider text-[#E6E5DD] uppercase transition hover:bg-[#E6E5DD] hover:text-[#181618]"
           >
             <span>Official Synclavier Regen</span>
-            <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
           </a>
         </div>
 
@@ -203,7 +203,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
               <a href="/?inquiry=audio-tech#brief" class="sonar-cta text-[#181618]">
                 <span class="sonar-cta-text">Consulting &amp; Contract Inquiries</span>
                 <span class="sonar-cta-circle" aria-hidden="true">
-                  <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+                  <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
                 </span>
               </a>
             </div>

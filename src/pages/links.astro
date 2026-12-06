@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const siteEntry = await getEntry('site', 'global');
@@ -84,9 +84,9 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
                     )}
                   </div>
                   {item.external ? (
-                    <ArrowUpRight class="h-4 w-4 shrink-0 text-[#181618]" aria-hidden="true" />
+                    <Icon name="arrow-up-right" class="h-4 w-4 shrink-0 text-[#181618]" />
                   ) : (
-                    <ArrowRight class="h-4 w-4 shrink-0 text-[#181618]" aria-hidden="true" />
+                    <Icon name="arrow-right" class="h-4 w-4 shrink-0 text-[#181618]" />
                   )}
                 </a>
               ))}

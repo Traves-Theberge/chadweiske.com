@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Icon from './Icon.astro';
 import { INQUIRY_TYPES, LIVE_SOUND_TIERS } from '../lib/brief';
 
 interface Props {
@@ -44,7 +44,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
             class="group flex items-center justify-between border-b border-dashed border-[#181618]/40 pb-3 text-base font-medium text-[#181618] transition hover:border-[#181618]"
           >
             <span>{email}</span>
-            <ArrowUpRight class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            <Icon name="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
           <a
@@ -54,7 +54,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
             class="group flex items-center justify-between border-b border-dashed border-[#181618]/30 pb-3 font-mono text-xs tracking-wider text-[#434043] uppercase transition hover:border-[#181618] hover:text-[#181618]"
           >
             <span>Linktree Contact Form</span>
-            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+            <Icon name="arrow-up-right" class="h-4 w-4" />
           </a>
 
           <p class="pt-1 font-mono text-[11px] text-[#6F6C6E]">
@@ -233,7 +233,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
             class="inline-flex items-center gap-2.5 rounded-full bg-[#181618] px-6 py-3 font-mono text-xs tracking-[0.14em] text-[#E6E5DD] uppercase transition hover:opacity-85"
           >
             <span>Send Inquiry</span>
-            <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
           </button>
 
           <p

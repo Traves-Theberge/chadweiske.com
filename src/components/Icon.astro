@@ -1,0 +1,60 @@
+---
+export type IconName = 'arrow-right' | 'arrow-up-right' | 'arrow-up' | 'menu' | 'x' | 'plus';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'h-4 w-4' } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {name === 'arrow-right' && (
+    <>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </>
+  )}
+  {name === 'arrow-up-right' && (
+    <>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </>
+  )}
+  {name === 'arrow-up' && (
+    <>
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
+    </>
+  )}
+  {name === 'menu' && (
+    <>
+      <path d="M4 12h16" />
+      <path d="M4 6h16" />
+      <path d="M4 18h16" />
+    </>
+  )}
+  {name === 'x' && (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  )}
+  {name === 'plus' && (
+    <>
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </>
+  )}
+</svg>

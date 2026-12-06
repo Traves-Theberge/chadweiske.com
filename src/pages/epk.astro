@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const siteEntry = await getEntry('site', 'global');
@@ -50,7 +50,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             <a href="/?inquiry=epk#brief" class="sonar-cta text-[#181618]">
               <span class="sonar-cta-text">Book Live Set / Workshop</span>
               <span class="sonar-cta-circle" aria-hidden="true">
-                <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+                <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
               </span>
             </a>
             <a
@@ -123,7 +123,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
                   <span class="font-mono text-[10px] tracking-[0.16em] text-[#6F6C6E] uppercase">
                     YOUTUBE PLAYLIST
                   </span>
-                  <ArrowUpRight class="h-4 w-4 text-[#181618]" aria-hidden="true" />
+                  <Icon name="arrow-up-right" class="h-4 w-4 text-[#181618]" />
                 </div>
                 <h2 class="type-condensed mt-2 text-3xl text-[#181618]">{pl.title}</h2>
                 <p class="mt-2 text-sm text-[#434043]">{pl.description}</p>

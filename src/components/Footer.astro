@@ -1,5 +1,5 @@
 ---
-import { ArrowUp, ArrowUpRight } from '@lucide/astro';
+import Icon from './Icon.astro';
 
 interface SocialLink {
   label: string;
@@ -85,7 +85,7 @@ const year = new Date().getFullYear();
         >
           <span>{email}</span>
           <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#181618] text-[#E6E5DD] transition group-hover:scale-105">
-            <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
           </span>
         </a>
         <a
@@ -95,7 +95,7 @@ const year = new Date().getFullYear();
           class="group mt-4 flex items-center justify-between border-b border-dashed border-[#181618]/35 pb-3 font-mono text-xs text-[#434043] transition hover:border-[#181618] hover:text-[#181618]"
         >
           <span>LINKTREE BOOKING HUB (tr.ee)</span>
-          <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+          <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
         </a>
 
         <div class="mt-6 flex flex-wrap gap-2">
@@ -157,7 +157,7 @@ const year = new Date().getFullYear();
           class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#181618] uppercase transition hover:opacity-65"
         >
           <span>Back to Top</span>
-          <ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
+          <Icon name="arrow-up" class="h-3.5 w-3.5" />
         </a>
       </div>
 
