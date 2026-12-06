@@ -146,6 +146,7 @@ function isActive(href: string, current: string): boolean {
     const iconClose = document.getElementById('mobile-icon-close');
     const isDarkHero = header?.dataset.darkHero === 'true';
 
+    const isTouchOnly = window.matchMedia('(hover: none)').matches;
     let lastScrollY = window.scrollY;
     let isPointerInTopZone = false;
     let isHoveringHeader = false;
@@ -187,12 +188,16 @@ function isActive(href: string, current: string): boolean {
 
       if (currentY < 96) {
         scrolledHidden = false;
-      } else if (currentY > lastScrollY + 6) {
-        // Scrolling down -> hide cleanly
+      } else if (isTouchOnly) {
+        // Touch devices (no hover): hide on scroll down, reveal on scroll up
+        if (currentY > lastScrollY + 6) scrolledHidden = true;
+        else if (currentY < lastScrollY - 12) scrolledHidden = false;
+      } else if (Math.abs(currentY - lastScrollY) > 4) {
+        // Desktop: hide whenever scrolling away from top (including when scrolling again after hover)
+        window.clearTimeout(hideDelayTimer);
+        isPointerInTopZone = false;
+        isHoveringHeader = false;
         scrolledHidden = true;
-      } else if (currentY < lastScrollY - 12) {
-        // Scrolling back up -> reveal cleanly (great for mobile/trackpads too)
-        scrolledHidden = false;
       }
 
       lastScrollY = currentY;
