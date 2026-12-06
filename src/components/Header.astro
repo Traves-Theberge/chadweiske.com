@@ -25,7 +25,8 @@ function isActive(href: string, current: string): boolean {
 <header
   id="site-header"
   data-dark-hero={darkHeroHeader ? 'true' : 'false'}
-  class="fixed top-3 right-3 left-3 z-50 sm:top-4 sm:right-5 sm:left-5"
+  data-hidden="false"
+  class="site-header fixed top-3 right-3 left-3 z-50 sm:top-4 sm:right-5 sm:left-5"
 >
   <div
     id="header-shell"
@@ -139,9 +140,33 @@ function isActive(href: string, current: string): boolean {
 
     const header = document.getElementById('site-header');
     const shell = document.getElementById('header-shell');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const iconOpen = document.getElementById('mobile-icon-open');
+    const iconClose = document.getElementById('mobile-icon-close');
     const isDarkHero = header?.dataset.darkHero === 'true';
 
-    const updateHeaderTheme = () => {
+    let lastScrollY = window.scrollY;
+    let isPointerInTopZone = false;
+    let isHoveringHeader = false;
+    let scrolledHidden = false;
+    let hideDelayTimer: number | undefined;
+
+    const isDrawerOpen = () => Boolean(drawer && !drawer.classList.contains('hidden'));
+
+    const applyVisibility = () => {
+      if (!header) return;
+      const shouldShow =
+        window.scrollY < 96 ||
+        isPointerInTopZone ||
+        isHoveringHeader ||
+        isDrawerOpen() ||
+        !scrolledHidden;
+
+      header.dataset.hidden = shouldShow ? 'false' : 'true';
+    };
+
+    const updateHeaderSurface = () => {
       if (!shell) return;
       if (!isDarkHero) {
         shell.dataset.surface = 'light';
@@ -152,19 +177,79 @@ function isActive(href: string, current: string): boolean {
         shell.dataset.surface = 'light';
         return;
       }
-      // Switch cleanly to light surface as soon as the dark hero exits the top region
       const rect = hero.getBoundingClientRect();
       shell.dataset.surface = rect.bottom <= 140 ? 'light' : 'dark';
     };
 
-    updateHeaderTheme();
-    window.addEventListener('scroll', updateHeaderTheme, { passive: true });
-    window.addEventListener('resize', updateHeaderTheme, { passive: true });
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      updateHeaderSurface();
 
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const drawer = document.getElementById('mobile-nav-drawer');
-    const iconOpen = document.getElementById('mobile-icon-open');
-    const iconClose = document.getElementById('mobile-icon-close');
+      if (currentY < 96) {
+        scrolledHidden = false;
+      } else if (currentY > lastScrollY + 6) {
+        // Scrolling down -> hide cleanly
+        scrolledHidden = true;
+      } else if (currentY < lastScrollY - 12) {
+        // Scrolling back up -> reveal cleanly (great for mobile/trackpads too)
+        scrolledHidden = false;
+      }
+
+      lastScrollY = currentY;
+      applyVisibility();
+    };
+
+    // Hovering near the top of the viewport reveals the hidden header smoothly
+    const TOP_REVEAL_PX = 88;
+    const onPointerMove = (e: MouseEvent) => {
+      const inZone = e.clientY <= TOP_REVEAL_PX;
+      if (inZone) {
+        window.clearTimeout(hideDelayTimer);
+        if (!isPointerInTopZone) {
+          isPointerInTopZone = true;
+          applyVisibility();
+        }
+      } else if (isPointerInTopZone) {
+        window.clearTimeout(hideDelayTimer);
+        hideDelayTimer = window.setTimeout(() => {
+          isPointerInTopZone = false;
+          applyVisibility();
+        }, 220);
+      }
+    };
+
+    const onHeaderEnter = () => {
+      window.clearTimeout(hideDelayTimer);
+      isHoveringHeader = true;
+      applyVisibility();
+    };
+
+    const onHeaderLeave = () => {
+      window.clearTimeout(hideDelayTimer);
+      hideDelayTimer = window.setTimeout(() => {
+        isHoveringHeader = false;
+        applyVisibility();
+      }, 220);
+    };
+
+    const onDocLeave = () => {
+      isPointerInTopZone = false;
+      isHoveringHeader = false;
+      applyVisibility();
+    };
+
+    updateHeaderSurface();
+    if (window.scrollY >= 96) {
+      scrolledHidden = true;
+    }
+    applyVisibility();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateHeaderSurface, { passive: true });
+    window.addEventListener('mousemove', onPointerMove, { passive: true });
+    document.addEventListener('mouseleave', onDocLeave);
+    header?.addEventListener('mouseenter', onHeaderEnter);
+    header?.addEventListener('mouseleave', onHeaderLeave);
 
     const closeDrawer = () => {
       if (!drawer || !toggle) return;
@@ -172,6 +257,7 @@ function isActive(href: string, current: string): boolean {
       iconOpen?.classList.remove('hidden');
       iconClose?.classList.add('hidden');
       toggle.setAttribute('aria-expanded', 'false');
+      applyVisibility();
     };
 
     const onToggleClick = () => {
@@ -181,6 +267,7 @@ function isActive(href: string, current: string): boolean {
       iconOpen?.classList.toggle('hidden', willOpen);
       iconClose?.classList.toggle('hidden', !willOpen);
       toggle.setAttribute('aria-expanded', String(willOpen));
+      applyVisibility();
     };
 
     toggle?.addEventListener('click', onToggleClick);
@@ -216,8 +303,13 @@ function isActive(href: string, current: string): boolean {
     audioBtn?.addEventListener('click', onAudioClick);
 
     cleanupHeader = () => {
-      window.removeEventListener('scroll', updateHeaderTheme);
-      window.removeEventListener('resize', updateHeaderTheme);
+      window.clearTimeout(hideDelayTimer);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateHeaderSurface);
+      window.removeEventListener('mousemove', onPointerMove);
+      document.removeEventListener('mouseleave', onDocLeave);
+      header?.removeEventListener('mouseenter', onHeaderEnter);
+      header?.removeEventListener('mouseleave', onHeaderLeave);
       toggle?.removeEventListener('click', onToggleClick);
       audioBtn?.removeEventListener('click', onAudioClick);
       unsubStore();
@@ -225,5 +317,4 @@ function isActive(href: string, current: string): boolean {
   }
 
   initHeaderControls();
-  document.addEventListener('astro:after-swap', initHeaderControls);
 </script>

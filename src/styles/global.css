@@ -217,6 +217,25 @@
 }
 
 /* Floating header states on inverted obsidian palette */
+.site-header {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+  will-change: transform, opacity;
+}
+
+.site-header[data-hidden="true"] {
+  transform: translateY(calc(-100% - 1.75rem));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header:focus-within {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .header-shell[data-surface="dark"] {
   border-color: rgba(230, 229, 221, 0.32);
   background-color: rgba(15, 14, 16, 0.52);
