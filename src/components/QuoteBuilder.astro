@@ -63,13 +63,19 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
         </div>
       </div>
 
-      <!-- Right: Clean Minimal Dark-Ink Inquiry Form -->
+      <!-- Right: Clean Minimal Dark-Ink Inquiry Form (Real /api/inquire Delivery) -->
       <form
         id="quote-builder-form"
         data-reveal
         class="sonar-tile space-y-5 p-7 sm:p-10 lg:col-span-7"
-        autocomplete="off"
+        autocomplete="on"
       >
+        <!-- Hidden anti-spam honeypot -->
+        <div class="hidden" aria-hidden="true">
+          <label for="qb-honeypot">Website</label>
+          <input id="qb-honeypot" name="honeypot" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="qb-inquiry-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
@@ -119,6 +125,22 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
           </div>
 
           <div>
+            <label for="qb-email" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
+              Reply Email <span class="text-[#F3F2EC]">*</span>
+            </label>
+            <input
+              id="qb-email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@venue-or-band.com"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
             <label for="qb-org" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Organization / Venue
             </label>
@@ -126,13 +148,11 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
               id="qb-org"
               name="organization"
               type="text"
-              placeholder="Venue, artist, or company"
+              placeholder="Venue, artist, company"
               class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
-        </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="qb-date" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Date / Timeframe
@@ -147,13 +167,13 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
 
           <div>
             <label for="qb-location" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
-              City or Venue Location
+              City or Venue
             </label>
             <input
               id="qb-location"
               name="location"
               type="text"
-              placeholder="Dallas–Fort Worth, Austin, Remote..."
+              placeholder="DFW, Austin, Remote..."
               class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
@@ -229,10 +249,11 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
 
         <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button
+            id="qb-submit-btn"
             type="submit"
-            class="inline-flex items-center gap-2.5 rounded-full bg-[#E6E5DD] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F0E10] uppercase transition hover:bg-white"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#E6E5DD] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F0E10] uppercase transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span>Send Inquiry</span>
+            <span id="qb-submit-label">Send Inquiry</span>
             <Icon name="arrow-right" class="h-3.5 w-3.5" />
           </button>
 
@@ -269,6 +290,8 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
     const tierEl = document.getElementById('qb-tier') as HTMLSelectElement;
     const advisoriesEl = document.getElementById('qb-advisories') as HTMLElement;
     const statusLive = document.getElementById('qb-status-live') as HTMLElement;
+    const submitBtn = document.getElementById('qb-submit-btn') as HTMLButtonElement;
+    const submitLabel = document.getElementById('qb-submit-label') as HTMLElement;
 
     function syncTierOptions(selectedTierId?: string) {
       const type = inquiryEl.value as InquiryType;
@@ -301,12 +324,13 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
         .join('');
     }
 
-    function readBrief() {
+    function readPayload() {
       const data = new FormData(form!);
-      return formatQuoteBrief({
+      return {
         inquiryType: String(data.get('inquiryType') || '') as InquiryType,
         tierId: String(data.get('tierId') || ''),
         name: String(data.get('name') || ''),
+        email: String(data.get('email') || ''),
         organization: String(data.get('organization') || ''),
         eventDate: String(data.get('eventDate') || ''),
         location: String(data.get('location') || ''),
@@ -314,11 +338,12 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
         expectedScale: String(data.get('expectedScale') || ''),
         budgetRange: String(data.get('budgetRange') || ''),
         notes: String(data.get('notes') || ''),
-      });
+        honeypot: String(data.get('honeypot') || ''),
+      };
     }
 
     function refreshAdvisories() {
-      const brief = readBrief();
+      const brief = formatQuoteBrief(readPayload());
       advisoriesEl.innerHTML = brief.advisories
         .map(
           (a) =>
@@ -348,12 +373,62 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
     form.addEventListener('input', refreshAdvisories);
     form.addEventListener('change', refreshAdvisories);
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const brief = readBrief();
-      if (studioAudio.isRunning()) studioAudio.playClick(760);
-      statusLive.textContent = `Draft ready for ${email} — opening email app...`;
-      window.location.href = buildMailtoHref(email, brief);
+      const payload = readPayload();
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending...';
+      statusLive.textContent = '';
+
+      try {
+        const res = await fetch('/api/inquire', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          fallbackMailto?: boolean;
+        };
+
+        if (res.ok && json.ok) {
+          if (studioAudio.isRunning()) studioAudio.playClick(820);
+          form.reset();
+          syncTierOptions('full-cycle');
+          refreshAdvisories();
+          statusLive.className = 'font-mono text-[11px] text-[#22995b]';
+          statusLive.textContent =
+            'Inquiry sent — responses typically within 2–3 business days.';
+          submitLabel.textContent = 'Sent ✓';
+          window.setTimeout(() => {
+            submitLabel.textContent = 'Send Inquiry';
+          }, 3000);
+          return;
+        }
+
+        if (json.fallbackMailto) {
+          const brief = formatQuoteBrief(payload);
+          statusLive.className = 'font-mono text-[11px] text-[#E5A43B]';
+          statusLive.textContent = `Opening email draft to ${email}...`;
+          window.location.href = buildMailtoHref(email, brief);
+          return;
+        }
+
+        statusLive.className = 'font-mono text-[11px] text-[#E5A43B]';
+        statusLive.textContent = json.error || 'Please check your email and try again.';
+      } catch {
+        const brief = formatQuoteBrief(payload);
+        statusLive.className = 'font-mono text-[11px] text-[#E5A43B]';
+        statusLive.textContent = `Opening email draft to ${email}...`;
+        window.location.href = buildMailtoHref(email, brief);
+      } finally {
+        submitBtn.disabled = false;
+        if (submitLabel.textContent === 'Sending...') {
+          submitLabel.textContent = 'Send Inquiry';
+        }
+      }
     });
 
     document.querySelectorAll<HTMLElement>('[data-select-scope]').forEach((btn) => {
@@ -366,6 +441,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
         if (studioAudio.isRunning()) studioAudio.playClick(700);
         jumpToTarget('#brief');
         history.replaceState(null, '', '#brief');
+        statusLive.className = 'font-mono text-[11px] text-[#A8A69F]';
         statusLive.textContent = `Selected: ${tierEl.options[tierEl.selectedIndex]?.text || scope}`;
       });
     });
