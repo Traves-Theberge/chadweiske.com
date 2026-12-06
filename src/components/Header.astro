@@ -1,0 +1,229 @@
+---
+import { Menu, X } from '@lucide/astro';
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brandName: string;
+  nav: NavItem[];
+  currentPath: string;
+  darkHeroHeader?: boolean;
+}
+
+const { brandName, nav, currentPath, darkHeroHeader = false } = Astro.props;
+
+function isActive(href: string, current: string): boolean {
+  const cleanCurrent = current === '/' ? '/' : current.replace(/\/+$/, '');
+  const cleanHref = href === '/' ? '/' : href.replace(/\/+$/, '');
+  return cleanCurrent === cleanHref;
+}
+---
+
+<header
+  id="site-header"
+  data-dark-hero={darkHeroHeader ? 'true' : 'false'}
+  class="fixed top-3 right-3 left-3 z-50 sm:top-4 sm:right-5 sm:left-5"
+>
+  <div
+    id="header-shell"
+    data-surface={darkHeroHeader ? 'dark' : 'light'}
+    class="header-shell mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 rounded-[13px] border border-dashed px-4 backdrop-blur-md transition-colors duration-200 sm:px-6"
+  >
+    <a
+      href="/"
+      class="type-condensed shrink-0 text-2xl tracking-tight transition hover:opacity-75"
+    >
+      {brandName}
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+      {nav.map((item) => {
+        const active = isActive(item.href, currentPath);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class={`font-mono text-[11px] tracking-[0.14em] uppercase transition ${
+              active
+                ? 'border-b border-dashed border-current pb-0.5 opacity-100'
+                : 'opacity-75 hover:opacity-100'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
+      <!-- Opt-in Ambient Studio Synth Toggle -->
+      <button
+        id="header-audio-toggle"
+        type="button"
+        aria-pressed="false"
+        title="Toggle subtle ambient studio synth audio"
+        class="eq-idle hidden items-center gap-2 rounded-full border border-dashed border-current px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase opacity-80 transition hover:opacity-100 sm:inline-flex"
+      >
+        <span class="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span id="header-audio-label">Sound</span>
+      </button>
+
+      <a
+        href="/#brief"
+        class="hidden rounded-full border border-dashed border-current px-4 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase transition hover:opacity-70 sm:inline-flex"
+      >
+        Inquire
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-dashed border-current md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <Menu id="mobile-icon-open" class="h-4 w-4" aria-hidden="true" />
+        <X id="mobile-icon-close" class="hidden h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="mx-auto mt-2 hidden max-w-[1440px] rounded-[13px] border border-dashed border-[#181618]/45 bg-[#E6E5DD] px-5 py-5 text-[#181618] shadow-xl md:hidden"
+  >
+    <nav class="flex flex-col divide-y divide-dashed divide-[#181618]/25" aria-label="Mobile navigation">
+      {nav.map((item) => {
+        const active = isActive(item.href, currentPath);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class={`type-condensed py-3 text-3xl transition ${
+              active ? 'text-[#181618]' : 'text-[#434043] hover:text-[#181618]'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <a
+        href="/#brief"
+        class="pt-4 font-mono text-xs tracking-[0.14em] text-[#181618] uppercase"
+      >
+        Start a Conversation →
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { studioAudio } from '../lib/audioEngine';
+  import { useStageStore } from '../stores/stageStore';
+
+  let cleanupHeader: (() => void) | null = null;
+
+  function initHeaderControls() {
+    cleanupHeader?.();
+    cleanupHeader = null;
+
+    const header = document.getElementById('site-header');
+    const shell = document.getElementById('header-shell');
+    const isDarkHero = header?.dataset.darkHero === 'true';
+
+    const updateHeaderTheme = () => {
+      if (!shell) return;
+      if (!isDarkHero) {
+        shell.dataset.surface = 'light';
+        return;
+      }
+      const hero = document.getElementById('hero-stage');
+      if (!hero) {
+        shell.dataset.surface = 'light';
+        return;
+      }
+      // Switch cleanly to light surface as soon as the dark hero exits the top region
+      const rect = hero.getBoundingClientRect();
+      shell.dataset.surface = rect.bottom <= 140 ? 'light' : 'dark';
+    };
+
+    updateHeaderTheme();
+    window.addEventListener('scroll', updateHeaderTheme, { passive: true });
+    window.addEventListener('resize', updateHeaderTheme, { passive: true });
+
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const iconOpen = document.getElementById('mobile-icon-open');
+    const iconClose = document.getElementById('mobile-icon-close');
+
+    const closeDrawer = () => {
+      if (!drawer || !toggle) return;
+      drawer.classList.add('hidden');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    const onToggleClick = () => {
+      if (!drawer || !toggle) return;
+      const willOpen = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !willOpen);
+      iconOpen?.classList.toggle('hidden', willOpen);
+      iconClose?.classList.toggle('hidden', !willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+    };
+
+    toggle?.addEventListener('click', onToggleClick);
+    drawer?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    const audioBtn = document.getElementById('header-audio-toggle');
+    const audioLabel = document.getElementById('header-audio-label');
+
+    const syncAudioUi = (enabled: boolean) => {
+      if (!audioBtn) return;
+      audioBtn.setAttribute('aria-pressed', String(enabled));
+      audioBtn.classList.toggle('eq-active', enabled);
+      audioBtn.classList.toggle('eq-idle', !enabled);
+      if (audioLabel) audioLabel.textContent = enabled ? 'On' : 'Sound';
+    };
+
+    syncAudioUi(useStageStore.getState().audioEnabled);
+    const unsubStore = useStageStore.subscribe((state) => {
+      syncAudioUi(state.audioEnabled);
+    });
+
+    const onAudioClick = async () => {
+      if (useStageStore.getState().audioEnabled) {
+        studioAudio.disable();
+        useStageStore.getState().setAudioEnabled(false);
+      } else {
+        const ok = await studioAudio.enable();
+        if (ok) useStageStore.getState().setAudioEnabled(true);
+      }
+    };
+    audioBtn?.addEventListener('click', onAudioClick);
+
+    cleanupHeader = () => {
+      window.removeEventListener('scroll', updateHeaderTheme);
+      window.removeEventListener('resize', updateHeaderTheme);
+      toggle?.removeEventListener('click', onToggleClick);
+      audioBtn?.removeEventListener('click', onAudioClick);
+      unsubStore();
+    };
+  }
+
+  initHeaderControls();
+  document.addEventListener('astro:after-swap', initHeaderControls);
+</script>

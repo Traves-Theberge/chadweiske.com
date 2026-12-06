@@ -1,0 +1,99 @@
+---
+import { getEntry } from 'astro:content';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('site', 'global');
+const hubEntry = await getEntry('links', 'hub');
+
+if (!siteEntry || !hubEntry) {
+  throw new Error('Missing links/hub or site/global YAML entries.');
+}
+
+const site = siteEntry.data;
+const hub = hubEntry.data;
+const baseUrl = site.siteUrl.replace(/\/+$/, '');
+---
+
+<BaseLayout
+  seo={hub.seo}
+  breadcrumbs={[
+    { name: 'Home', url: `${baseUrl}/` },
+    { name: 'Links', url: `${baseUrl}/links` },
+  ]}
+>
+  <section class="min-h-[85vh] bg-[#E6E5DD] px-4 pt-28 pb-16 sm:px-6 sm:pt-32">
+    <div class="mx-auto max-w-2xl" data-reveal-group>
+      <div data-reveal class="sonar-tile p-8 text-center">
+        <img
+          src={site.avatar}
+          alt={site.brandName}
+          width="96"
+          height="96"
+          class="mx-auto h-24 w-24 rounded-full border border-[#181618]/20 bg-black object-cover"
+        />
+        <h1 class="type-condensed mt-4 text-5xl text-[#181618]">{site.brandName}</h1>
+        <p class="mt-1 font-mono text-xs text-[#6F6C6E]">{site.handle}</p>
+        <p class="mt-2 font-mono text-xs text-[#434043]">{hub.intro}</p>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href={`mailto:${site.email}`}
+            class="rounded-full border border-dashed border-[#181618]/45 px-4 py-1.5 font-mono text-xs text-[#181618] transition hover:bg-[#181618] hover:text-[#E6E5DD]"
+          >
+            {site.email}
+          </a>
+          <a
+            href={site.contactHubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-[#181618] px-4 py-1.5 font-mono text-xs text-[#E6E5DD] transition hover:opacity-85"
+          >
+            tr.ee/6vYVsWiF9F ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 space-y-6">
+        {hub.groups.map((group) => (
+          <section data-reveal class="sonar-tile p-6">
+            <h2 class="border-b border-dashed border-[#181618]/30 pb-3 font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+              {group.title}
+            </h2>
+            <div class="divide-y divide-dashed divide-[#181618]/25">
+              {group.links.map((item) => (
+                <a
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  class="group flex items-center justify-between gap-4 py-4 transition hover:pl-2"
+                >
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="type-condensed text-2xl text-[#181618]">
+                        {item.label}
+                      </span>
+                      {item.badge && (
+                        <span class="rounded-full border border-dashed border-[#181618]/40 px-2 py-0.5 font-mono text-[9px] text-[#181618]">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    {item.description && (
+                      <p class="mt-0.5 text-xs text-[#434043]">{item.description}</p>
+                    )}
+                  </div>
+                  {item.external ? (
+                    <ArrowUpRight class="h-4 w-4 shrink-0 text-[#181618]" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight class="h-4 w-4 shrink-0 text-[#181618]" aria-hidden="true" />
+                  )}
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

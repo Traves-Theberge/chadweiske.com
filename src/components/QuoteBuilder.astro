@@ -1,0 +1,374 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { INQUIRY_TYPES, LIVE_SOUND_TIERS } from '../lib/brief';
+
+interface Props {
+  heading: string;
+  lead: string;
+  body: string;
+  email: string;
+  contactHubUrl: string;
+  responseExpectation: string;
+}
+
+const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro.props;
+---
+
+<section id="brief" class="scroll-mt-24 bg-[#E6E5DD] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+  <div class="mx-auto max-w-[1440px]" data-reveal-group>
+    <div
+      id="quote-builder-root"
+      data-email={email}
+      class="grid gap-4 lg:grid-cols-12"
+    >
+      <!-- Left: Minimal Editorial Intro & Direct Channels -->
+      <div data-reveal class="sonar-tile flex flex-col justify-between p-7 sm:p-10 lg:col-span-5">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+            08 / CONTACT &amp; BOOKING
+          </p>
+          <h2 class="type-condensed mt-2 text-5xl text-[#181618] sm:text-6xl">
+            {heading}
+          </h2>
+          <p class="mt-5 text-base leading-relaxed font-medium text-[#181618]">
+            {lead}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[#434043]">
+            {body}
+          </p>
+        </div>
+
+        <div class="mt-10 space-y-4 border-t border-dashed border-[#181618]/30 pt-6">
+          <a
+            href={`mailto:${email}`}
+            class="group flex items-center justify-between border-b border-dashed border-[#181618]/40 pb-3 text-base font-medium text-[#181618] transition hover:border-[#181618]"
+          >
+            <span>{email}</span>
+            <ArrowUpRight class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
+
+          <a
+            href={contactHubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between border-b border-dashed border-[#181618]/30 pb-3 font-mono text-xs tracking-wider text-[#434043] uppercase transition hover:border-[#181618] hover:text-[#181618]"
+          >
+            <span>Linktree Contact Form</span>
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+
+          <p class="pt-1 font-mono text-[11px] text-[#6F6C6E]">
+            {responseExpectation}
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Clean Minimal Inquiry Form (No Preview Box Clutter) -->
+      <form
+        id="quote-builder-form"
+        data-reveal
+        class="sonar-tile space-y-5 p-7 sm:p-10 lg:col-span-7"
+        autocomplete="off"
+      >
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="qb-inquiry-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Inquiry Type
+            </label>
+            <select
+              id="qb-inquiry-type"
+              name="inquiryType"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+            >
+              {INQUIRY_TYPES.map((type) => (
+                <option value={type}>{type}</option>
+              ))}
+            </select>
+          </div>
+
+          <div id="qb-tier-wrapper">
+            <label for="qb-tier" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Scope / Starting Rate
+            </label>
+            <select
+              id="qb-tier"
+              name="tierId"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+            >
+              {LIVE_SOUND_TIERS.map((tier) => (
+                <option value={tier.id} selected={tier.id === 'full-cycle'}>
+                  {tier.label} ({tier.rateLabel})
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="qb-name" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Name
+            </label>
+            <input
+              id="qb-name"
+              name="name"
+              type="text"
+              placeholder="Your name"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="qb-org" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Organization / Venue
+            </label>
+            <input
+              id="qb-org"
+              name="organization"
+              type="text"
+              placeholder="Venue, artist, or company"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="qb-date" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Date / Timeframe
+            </label>
+            <input
+              id="qb-date"
+              name="eventDate"
+              type="date"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="qb-location" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              City or Venue Location
+            </label>
+            <input
+              id="qb-location"
+              name="location"
+              type="text"
+              placeholder="Dallas–Fort Worth, Austin, Remote..."
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label for="qb-event-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Event / Format
+            </label>
+            <select
+              id="qb-event-type"
+              name="eventType"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+            >
+              <option value="">Still taking shape</option>
+              <option value="Concert / Live Music">Concert / Live Music</option>
+              <option value="Festival / Multi-Act">Festival / Multi-Act</option>
+              <option value="Touring Artist">Touring Artist</option>
+              <option value="Corporate / Special Program">Corporate / Special</option>
+              <option value="Studio Record / Mix">Studio Record / Mix</option>
+              <option value="Audio Product / UX">Audio Product / UX</option>
+              <option value="Live Hardware Set / Workshop">Hardware Set / Workshop</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="qb-scale" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Expected Scale
+            </label>
+            <select
+              id="qb-scale"
+              name="expectedScale"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+            >
+              <option value="">TBD</option>
+              <option value="Intimate (Under 250)">Under 250</option>
+              <option value="Mid-Size (250–1,000)">250–1,000</option>
+              <option value="Large (1,000–3,000)">1,000–3,000</option>
+              <option value="Festival / Multi-Stage (3,000+)">3,000+ / Multi-stage</option>
+              <option value="Remote / Studio Project">Remote / Studio</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="qb-budget" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+              Budget Range
+            </label>
+            <input
+              id="qb-budget"
+              name="budgetRange"
+              type="text"
+              placeholder="Optional"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="qb-notes" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            Outline / Details
+          </label>
+          <textarea
+            id="qb-notes"
+            name="notes"
+            rows="3"
+            placeholder="Share rough dates, timeline, scope, links, or questions..."
+            class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div id="qb-advisories" class="space-y-1.5 empty:hidden"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#181618] px-6 py-3 font-mono text-xs tracking-[0.14em] text-[#E6E5DD] uppercase transition hover:opacity-85"
+          >
+            <span>Send Inquiry</span>
+            <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+
+          <p
+            id="qb-status-live"
+            aria-live="polite"
+            class="font-mono text-[11px] text-[#434043]"
+          ></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    buildMailtoHref,
+    formatQuoteBrief,
+    LIVE_SOUND_TIERS,
+    STUDIO_TIERS,
+    type InquiryType,
+  } from '../lib/brief';
+  import { studioAudio } from '../lib/audioEngine';
+
+  function initInquiryForm() {
+    const root = document.getElementById('quote-builder-root');
+    const form = document.getElementById('quote-builder-form') as HTMLFormElement | null;
+    if (!root || !form) return;
+
+    const email = root.dataset.email || 'chadweiske@gmail.com';
+    const inquiryEl = document.getElementById('qb-inquiry-type') as HTMLSelectElement;
+    const tierWrapper = document.getElementById('qb-tier-wrapper') as HTMLElement;
+    const tierEl = document.getElementById('qb-tier') as HTMLSelectElement;
+    const advisoriesEl = document.getElementById('qb-advisories') as HTMLElement;
+    const statusLive = document.getElementById('qb-status-live') as HTMLElement;
+
+    function syncTierOptions(selectedTierId?: string) {
+      const type = inquiryEl.value as InquiryType;
+      const tiers =
+        type === 'Live Sound / Event Production'
+          ? LIVE_SOUND_TIERS
+          : type === 'Studio Production / Mixing'
+            ? STUDIO_TIERS
+            : null;
+
+      if (!tiers) {
+        tierWrapper.classList.add('opacity-45', 'pointer-events-none');
+        tierEl.innerHTML = '<option value="">Scoped to project</option>';
+        return;
+      }
+
+      tierWrapper.classList.remove('opacity-45', 'pointer-events-none');
+      const currentVal = selectedTierId || tierEl.value;
+      const defaultId =
+        type === 'Live Sound / Event Production' ? 'full-cycle' : 'studio-day';
+      const activeId = tiers.some((t) => t.id === currentVal)
+        ? currentVal
+        : defaultId;
+
+      tierEl.innerHTML = tiers
+        .map(
+          (t) =>
+            `<option value="${t.id}"${t.id === activeId ? ' selected' : ''}>${t.label} (${t.rateLabel})</option>`,
+        )
+        .join('');
+    }
+
+    function readBrief() {
+      const data = new FormData(form!);
+      return formatQuoteBrief({
+        inquiryType: String(data.get('inquiryType') || '') as InquiryType,
+        tierId: String(data.get('tierId') || ''),
+        name: String(data.get('name') || ''),
+        organization: String(data.get('organization') || ''),
+        eventDate: String(data.get('eventDate') || ''),
+        location: String(data.get('location') || ''),
+        eventType: String(data.get('eventType') || ''),
+        expectedScale: String(data.get('expectedScale') || ''),
+        budgetRange: String(data.get('budgetRange') || ''),
+        notes: String(data.get('notes') || ''),
+      });
+    }
+
+    function refreshAdvisories() {
+      const brief = readBrief();
+      advisoriesEl.innerHTML = brief.advisories
+        .map(
+          (a) =>
+            `<p class="rounded-[10px] border border-dashed border-[#181618]/45 bg-[#181618]/5 px-3.5 py-2 font-mono text-[11px] text-[#181618]">Note: ${a.message}</p>`,
+        )
+        .join('');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramInquiry = params.get('inquiry');
+    const paramTier = params.get('tier') || undefined;
+    if (paramInquiry === 'studio') {
+      inquiryEl.value = 'Studio Production / Mixing';
+    } else if (paramInquiry === 'audio-tech') {
+      inquiryEl.value = 'Audio Technology / Software';
+    } else if (paramInquiry === 'epk') {
+      inquiryEl.value = 'Artist Booking / Performance';
+    }
+    syncTierOptions(paramTier);
+    refreshAdvisories();
+
+    inquiryEl.addEventListener('change', () => {
+      syncTierOptions();
+      refreshAdvisories();
+      if (studioAudio.isRunning()) studioAudio.playClick(620);
+    });
+    form.addEventListener('input', refreshAdvisories);
+    form.addEventListener('change', refreshAdvisories);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const brief = readBrief();
+      if (studioAudio.isRunning()) studioAudio.playClick(760);
+      statusLive.textContent = 'Opening your email draft...';
+      window.location.href = buildMailtoHref(email, brief);
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-select-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scope = btn.dataset.selectScope || 'full-cycle';
+        const inquiry = btn.dataset.selectInquiry || 'Live Sound / Event Production';
+        inquiryEl.value = inquiry;
+        syncTierOptions(scope);
+        refreshAdvisories();
+        if (studioAudio.isRunning()) studioAudio.playClick(700);
+        document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
+        statusLive.textContent = `Selected: ${tierEl.options[tierEl.selectedIndex]?.text || scope}`;
+      });
+    });
+  }
+
+  initInquiryForm();
+  document.addEventListener('astro:after-swap', initInquiryForm);
+</script>

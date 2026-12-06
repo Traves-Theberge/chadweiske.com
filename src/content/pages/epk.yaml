@@ -1,0 +1,145 @@
+seo:
+  title: "EPK / Press Kit — Musician, Synthesist & Live Electronic Performer"
+  description: "Electronic press kit for Chad Weiske: laptop-free live hardware electronic sets, discography, production credits, technical stage rider summary, and YouTube rig rundowns."
+  canonicalPath: "/epk"
+  ogImage: "/images/chad-avatar.jpg"
+  ogType: "profile"
+  keywords:
+    - "Chad Weiske EPK"
+    - "live electronic performer Texas"
+    - "hardware synthesizer live set"
+    - "modular synth performance"
+    - "Chad Weiske Bandcamp Spotify"
+
+hero:
+  eyebrow: "EPK / Press Kit"
+  name: "Chad Weiske"
+  roles: "Musician · Producer · Synthesist · Live Electronic Performer"
+  tagline: "Live hardware performance · real-time composition · sound design-driven electronic music"
+  bio:
+    - "Chad Weiske is a Texas musician, producer, synthesist, and live electronic performer whose sets are built through hardware sequencing, synthesis, sampling, live manipulation, and real-time arrangement."
+    - "The work sits between electronic concert, instrumental performance, sound-design system, and live composition: rhythm-forward when the room calls for impact; immersive and listening-oriented when the setting rewards detail, atmosphere, and slow development."
+    - "Chad’s background across songwriting, recording, live-event production, sound design, and music technology gives the project an unusually practical technical foundation while keeping the focus on musical outcome."
+
+liveFormats:
+  - code: "SET 01"
+    title: "Live Hardware / Techno Set"
+    description: "Rhythm-forward electronic performance built through dedicated hardware, active manipulation, and real-time arrangement."
+    bestFor: "Clubs, warehouses, electronic bills, late-night programming"
+    length: "30–90 minutes"
+  - code: "SET 02"
+    title: "Hybrid Electronic + Song Set"
+    description: "A format bridging authored songs, electronic performance, live arrangement, and textural production."
+    bestFor: "Indie venues, support slots, small festivals, hybrid bills"
+    length: "30–60 minutes"
+  - code: "SET 03"
+    title: "Conceptual Hardware / Modular Set"
+    description: "Listening-oriented performance built around texture, atmosphere, synthesis, sampling, and gradual transformation."
+    bestFor: "Galleries, listening rooms, ambient series, arts programming"
+    length: "30–75 minutes"
+  - code: "SET 04"
+    title: "Production / Sound Design Demonstration"
+    description: "A presentation-performance centered on process, instruments, sound design, live routing, and real-time construction."
+    bestFor: "Workshops, creator spaces, conferences, education, and music-technology events"
+    length: "45–90 minutes"
+
+bestFit:
+  - "Clubs and late-night electronic programming"
+  - "Listening rooms and art spaces"
+  - "Independent venues and hybrid bills"
+  - "Small festivals"
+  - "Ambient and conceptual music series"
+  - "Workshops, creator spaces, and educational programming"
+  - "Music-technology events and hardware-focused programming"
+
+bestFitNote: "The project is especially suited to rooms looking for real-time construction, a clear sonic point of view, and a performance that does not depend on pre-rendered backing tracks."
+
+streamingLinks:
+  - label: "Spotify"
+    url: "https://open.spotify.com/artist/54ATG48wbNiYHXNou0PtwF?si=9dBO7UJAQ8icEUleFf6RSw"
+  - label: "Bandcamp — Music + Merch"
+    url: "https://chadweiske.bandcamp.com/"
+  - label: "Apple Music"
+    url: "https://music.apple.com/us/artist/chad-weiske/1362957270"
+  - label: "YouTube — Artist"
+    url: "https://www.youtube.com/channel/UCqE-UlJP1KuxAP_zesyW4QQ"
+
+featuredSingle:
+  title: "“Spring Breakdown” — Single"
+  label: "Listen on Spotify"
+  url: "https://open.spotify.com/track/249gBtvqIiukWf7S2ct7WC?si=d725e4f89c7e4bb2"
+
+selectedCatalog:
+  - title: "Your Path Across the Planet Becomes the Shape of an Earthquake, Pt. 3"
+    format: "Album"
+    year: "2023"
+  - title: "Your Path Across the Planet Becomes the Shape of an Earthquake, Pt. 2"
+    format: "Album"
+    year: "2023"
+  - title: "Your Path Across the Planet Becomes the Shape of an Earthquake, Pt. 1"
+    format: "Album"
+    year: "2023"
+  - title: "Beautiful Wild"
+    format: "Single"
+    year: "2023"
+  - title: "The Calm Winter Sea"
+    format: "EP"
+    year: "2023"
+  - title: "South Asian Street Food"
+    format: "EP"
+    year: "2021"
+  - title: "New Language With Extra Emotions"
+    format: "LP"
+    year: "2018"
+
+bandcampExtras:
+  - "These Hands"
+  - "Deluxe Starter Pack"
+  - "Slept In Late"
+  - "Woke & Spurred"
+  - "Quantum High School (The Full Run-Through)"
+  - "Summer Moon (LP)"
+  - "Esteem and Ennui (Single)"
+
+productionCredits:
+  - "Wilt by Wavr — recorded, mixed, and mastered by Chad Weiske"
+  - "spoooky by black outfit — recorded and produced by Chad Weiske"
+  - "Audio support and music contribution for 2 PEACH-INDO PODCAST"
+  - "Independent production, live sound, recording, and technical work across North Texas music projects"
+
+techRider:
+  specs:
+    - label: "Performer"
+      value: "One"
+    - label: "Footprint"
+      value: "Approximately 6' × 4'"
+    - label: "Surface"
+      value: "Standing-height table or riser, minimum 4' wide"
+    - label: "Audio"
+      value: "Stereo DI to house"
+    - label: "Power"
+      value: "Four AC outlets minimum; six preferred"
+    - label: "Monitoring"
+      value: "Self-monitored / IEM-capable; wedge optional"
+    - label: "Changeover"
+      value: "20–30 min setup · 15–20 min line check · 15 min teardown"
+    - label: "Performance Mode"
+      value: "Laptop-free hardware performance"
+  note: "The performance system is designed for reliable real-world stage use, practical changeovers, and failure-tolerant execution. A rider-lite is available on request."
+
+videos:
+  featuredVideoId: "Q3gwEbDGzNU"
+  featuredVideoTitle: "Watch Videos + Rig Rundowns"
+  featuredVideoUrl: "https://youtu.be/Q3gwEbDGzNU"
+  playlists:
+    - title: "Live / Performance Work"
+      description: "Live hardware sets, modular patches, and real-time performance captures."
+      url: "https://www.youtube.com/playlist?list=PLq__agjJCPr4943XIMGDOUaTpNVQ2PtD1"
+    - title: "Music Videos"
+      description: "Official visual releases and electronic performance videos."
+      url: "https://youtube.com/playlist?list=PLq__agjJCPr5NF0FfOjgKS5ZgceliWDw2&si=3CTixNAl3y8fyixN"
+
+background:
+  - "Chad Weiske’s musical history spans band work, solo releases, production work, live audio, and hardware-based electronic performance."
+  - "Earlier projects included work in San Antonio and North Texas across pop-punk, indie, alternative, progressive metal, post-hardcore, psychedelia, and electronic music. His current solo work integrates those histories into a more focused hardware-centered performance practice."
+  - "Professionally, Chad has also worked in live-event production, recording and mixing, sound design, and music-technology product work. That technical range informs the performance without replacing its artistic center."

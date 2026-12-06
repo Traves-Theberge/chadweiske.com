@@ -1,0 +1,91 @@
+seo:
+  title: "Links & Contact Hub"
+  description: "Verified booking, live production, studio services, Synclavier Regen case study, EPK, streaming links, rig rundowns, and support links for Chad Weiske."
+  canonicalPath: "/links"
+  ogImage: "/images/chad-avatar.jpg"
+  ogType: "profile"
+  keywords:
+    - "Chad Weiske links"
+    - "Chad Weiske booking"
+    - "Chad Weiske Linktree"
+
+intro: "audio technology / live production / applied automation"
+
+groups:
+  - title: "Work With Me"
+    links:
+      - label: "Contact / Booking / Availability"
+        description: "Interactive inquiry brief builder, direct email, or Linktree booking form."
+        href: "/#brief"
+        external: false
+        badge: "BOOKING"
+      - label: "Live Sound + Event Production"
+        description: "Production management, show advancing, FOH/monitors & rates."
+        href: "/"
+        external: false
+        badge: "DFW + TRAVEL"
+      - label: "Studio Production + Mixing"
+        description: "Hardware-led production, sound design, re-amping, gear list & rates."
+        href: "/studio"
+        external: false
+      - label: "EPK / Press Kit"
+        description: "Live hardware formats, discography, credits & technical stage rider."
+        href: "/epk"
+        external: false
+  - title: "Selected Technical Work"
+    links:
+      - label: "Synclavier Regen — Product + Systems Work"
+        description: "Contract firmware, oscillator/modulation UX, MIDI clock & delay systems."
+        href: "/audio-tech#synclavier"
+        external: false
+        badge: "CASE STUDY"
+      - label: "Audio Software + Product UX"
+        description: "Musician-centered product consulting for synths, plugins & audio tools."
+        href: "/audio-tech"
+        external: false
+      - label: "Studio Resources / Gear Inventory (Notion)"
+        description: "Live working inventory of synths, Eurorack, mixing & DAW tools."
+        href: "https://tinyurl.com/mtw2e624"
+        external: true
+  - title: "Watch / Live Systems"
+    links:
+      - label: "Watch Videos + Rig Rundowns"
+        description: "YouTube walkthroughs, hardware setups & signal routing."
+        href: "https://youtu.be/Q3gwEbDGzNU"
+        external: true
+      - label: "Live / Performance Work (Playlist)"
+        description: "Hardware performances and live modular sessions."
+        href: "https://www.youtube.com/playlist?list=PLq__agjJCPr4943XIMGDOUaTpNVQ2PtD1"
+        external: true
+  - title: "Music"
+    links:
+      - label: "Listen on Spotify"
+        description: "Full streaming catalog including “Spring Breakdown” & 2023 releases."
+        href: "https://open.spotify.com/artist/54ATG48wbNiYHXNou0PtwF?si=9dBO7UJAQ8icEUleFf6RSw"
+        external: true
+      - label: "Bandcamp — Music + Merch"
+        description: "Direct releases, albums, EPs, and merch."
+        href: "https://chadweiske.bandcamp.com/"
+        external: true
+      - label: "Apple Music"
+        description: "Official artist catalog on Apple Music."
+        href: "https://music.apple.com/us/artist/chad-weiske/1362957270"
+        external: true
+      - label: "Music Videos (Playlist)"
+        description: "Visual releases on YouTube."
+        href: "https://youtube.com/playlist?list=PLq__agjJCPr5NF0FfOjgKS5ZgceliWDw2&si=3CTixNAl3y8fyixN"
+        external: true
+  - title: "Support The Work"
+    links:
+      - label: "Buy Me a Coffee"
+        description: "Support independent hardware music & technical videos."
+        href: "https://buymeacoffee.com/chadweiske"
+        external: true
+      - label: "Amazon Studio Wish List"
+        description: "Studio utilities and production hardware wish list."
+        href: "https://www.amazon.com/hz/wishlist/ls/2JBVVJJVA9K0W?ref_=wl_share"
+        external: true
+      - label: "Original Linktree Profile"
+        description: "Official tr.ee / Linktree hub."
+        href: "https://tr.ee/6vYVsWiF9F"
+        external: true

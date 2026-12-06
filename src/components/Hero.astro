@@ -1,0 +1,158 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface Props {
+  heroImage: string;
+  heroImageAlt: string;
+  venueImage: string;
+  brandName: string;
+  tagline: string;
+  promise: string;
+  locationNote: string;
+}
+
+const {
+  heroImage,
+  heroImageAlt,
+  venueImage,
+  brandName,
+  promise,
+  locationNote,
+} = Astro.props;
+---
+
+<section
+  id="hero-stage"
+  class="relative min-h-[100svh] w-full overflow-hidden bg-[#121113] text-[#F3F2EC]"
+>
+  <!-- Full-bleed cinema editorial still -->
+  <div class="absolute inset-0">
+    <img
+      id="hero-still-0"
+      src={heroImage}
+      alt={heroImageAlt}
+      fetchpriority="high"
+      class="h-full w-full object-cover object-center transition-opacity duration-700"
+    />
+    <img
+      id="hero-still-1"
+      src={venueImage}
+      alt="Concert hall overhead rigging and dual line-array PA clusters before doors"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700"
+      loading="lazy"
+    />
+
+    <!-- Subtle top scrim + Sonar warm bone-paper dissolve at bottom edge -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(16,15,17,0.52) 0%, rgba(16,15,17,0.16) 40%, rgba(16,15,17,0.55) 74%, rgba(230,229,221,0.92) 96%, #E6E5DD 100%);"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- Centered Monumental Headline + Film-Credit Bottom Bar -->
+  <div class="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-12 sm:px-8 sm:pb-14">
+    <div class="mb-12 text-center sm:mb-16">
+      <p class="font-mono text-[10px] tracking-[0.26em] text-[#F3F2EC]/85 uppercase sm:text-xs">
+        {brandName} · AUDIO TECHNOLOGY · LIVE PRODUCTION · APPLIED AUTOMATION
+      </p>
+
+      <h1 class="mx-auto mt-4 max-w-5xl text-[#F3F2EC] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+        <span class="block">
+          <span class="type-condensed text-6xl sm:text-8xl lg:text-[7.75rem]">
+            LIVE SOUND
+          </span>
+          <span class="type-serif-accent ml-2 text-5xl font-normal sm:ml-4 sm:text-7xl lg:text-[6.25rem]">
+            &amp;
+          </span>
+        </span>
+        <span class="type-condensed mt-1 block text-6xl sm:text-8xl lg:text-[7.75rem]">
+          EVENT PRODUCTION
+        </span>
+      </h1>
+    </div>
+
+    <!-- Bottom 3-Column Credit Strip -->
+    <div class="grid items-end gap-6 pt-4 text-[#181618] md:grid-cols-12">
+      <div class="md:col-span-3">
+        <p class="type-condensed text-xl leading-none tracking-tight text-[#181618] sm:text-2xl">
+          {brandName}
+        </p>
+        <p class="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+          {locationNote}
+        </p>
+      </div>
+
+      <p class="text-center font-mono text-[10px] leading-relaxed tracking-[0.08em] text-[#181618]/85 uppercase sm:text-[11px] md:col-span-6">
+        {promise} Production management, show advancing, live audio engineering, and technical coordination for concerts, touring artists, venues, and complex live programs.
+      </p>
+
+      <div class="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
+        <div class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#434043]">
+          <button
+            type="button"
+            data-hero-frame="0"
+            class="rounded-full border border-dashed border-[#181618]/55 px-2 py-0.5 text-[#181618] transition hover:bg-[#181618] hover:text-[#E6E5DD]"
+            aria-label="Show FOH Console frame"
+          >
+            01
+          </button>
+          <button
+            type="button"
+            data-hero-frame="1"
+            class="rounded-full border border-dashed border-[#181618]/25 px-2 py-0.5 text-[#434043] transition hover:border-[#181618]/60 hover:text-[#181618]"
+            aria-label="Show Concert Hall Rig frame"
+          >
+            02
+          </button>
+        </div>
+
+        <a href="#brief" class="sonar-cta text-[#181618]">
+          <span class="sonar-cta-text">Inquire Now</span>
+          <span class="sonar-cta-circle" aria-hidden="true">
+            <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  let heroTimer: number | undefined;
+
+  function initHeroFrames() {
+    window.clearInterval(heroTimer);
+    const img0 = document.getElementById('hero-still-0');
+    const img1 = document.getElementById('hero-still-1');
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-hero-frame]');
+    if (!img0 || !img1 || btns.length === 0) return;
+
+    let active = 0;
+
+    const showFrame = (idx: number) => {
+      active = idx;
+      img0.style.opacity = idx === 0 ? '1' : '0';
+      img1.style.opacity = idx === 1 ? '1' : '0';
+      btns.forEach((b, i) => {
+        b.classList.toggle('border-[#181618]/55', i === idx);
+        b.classList.toggle('text-[#181618]', i === idx);
+        b.classList.toggle('border-[#181618]/25', i !== idx);
+        b.classList.toggle('text-[#434043]', i !== idx);
+      });
+    };
+
+    btns.forEach((btn) => {
+      btn.onclick = () => showFrame(Number(btn.dataset.heroFrame || 0));
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroTimer = window.setInterval(() => {
+        showFrame(active === 0 ? 1 : 0);
+      }, 7500);
+    }
+  }
+
+  initHeroFrames();
+  document.addEventListener('astro:after-swap', initHeroFrames);
+</script>

@@ -1,0 +1,59 @@
+---
+import {
+  buildJsonLdGraph,
+  resolvePageSeo,
+  type BreadcrumbItem,
+  type MusicReleaseSchemaItem,
+  type PageSeoInput,
+  type ServiceSchemaItem,
+  type SiteSeoConfig,
+} from '../lib/seo';
+
+interface Props {
+  site: SiteSeoConfig;
+  seo: PageSeoInput;
+  breadcrumbs: BreadcrumbItem[];
+  services?: ServiceSchemaItem[];
+  musicReleases?: MusicReleaseSchemaItem[];
+}
+
+const { site, seo, breadcrumbs, services, musicReleases } = Astro.props;
+const resolved = resolvePageSeo(site, seo);
+const jsonLd = buildJsonLdGraph(site, {
+  title: resolved.fullTitle,
+  description: resolved.description,
+  canonicalUrl: resolved.canonicalUrl,
+  breadcrumbs,
+  services,
+  musicReleases,
+});
+---
+
+<title>{resolved.fullTitle}</title>
+<meta name="description" content={resolved.description} />
+{resolved.keywordsContent && (
+  <meta name="keywords" content={resolved.keywordsContent} />
+)}
+<meta name="robots" content={resolved.robots} />
+<link rel="canonical" href={resolved.canonicalUrl} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#07080A" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={site.brandName} />
+<meta property="og:type" content={resolved.ogType} />
+<meta property="og:title" content={resolved.fullTitle} />
+<meta property="og:description" content={resolved.description} />
+<meta property="og:url" content={resolved.canonicalUrl} />
+<meta property="og:image" content={resolved.ogImageUrl} />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={resolved.fullTitle} />
+<meta name="twitter:description" content={resolved.description} />
+<meta name="twitter:image" content={resolved.ogImageUrl} />
+
+<!-- Structured Data (JSON-LD) -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

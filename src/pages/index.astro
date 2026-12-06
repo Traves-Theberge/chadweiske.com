@@ -1,0 +1,99 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BentoShowcase from '../components/BentoShowcase.astro';
+import Services from '../components/Services.astro';
+import SupportOptions from '../components/SupportOptions.astro';
+import Credentials from '../components/Credentials.astro';
+import Rates from '../components/Rates.astro';
+import PillarDirectory from '../components/PillarDirectory.astro';
+import QuoteBuilder from '../components/QuoteBuilder.astro';
+
+const siteEntry = await getEntry('site', 'global');
+const homeEntry = await getEntry('home', 'home');
+
+if (!siteEntry || !homeEntry) {
+  throw new Error('Missing required YAML content entries (site/global or home/home).');
+}
+
+const site = siteEntry.data;
+const home = homeEntry.data;
+const baseUrl = site.siteUrl.replace(/\/+$/, '');
+---
+
+<BaseLayout
+  seo={home.seo}
+  darkHeroHeader={true}
+  breadcrumbs={[{ name: 'Home', url: `${baseUrl}/` }]}
+  services={home.services.items.map((item) => ({
+    name: item.title,
+    description: item.summary,
+  }))}
+>
+  <Hero
+    heroImage={home.hero.heroImage}
+    heroImageAlt={home.hero.heroImageAlt}
+    venueImage={home.credentials.venueImage}
+    brandName={site.brandName}
+    tagline={site.tagline}
+    promise={home.hero.promise}
+    locationNote={home.hero.locationNote}
+  />
+
+  <BentoShowcase
+    brandName={site.brandName}
+    avatar={site.avatar}
+    heroImage={home.hero.heroImage}
+    venueImage={home.credentials.venueImage}
+    leadStatement={home.philosophy.leadStatement}
+    paragraphs={home.philosophy.paragraphs}
+    workingStyleLead={home.philosophy.workingStyleLead}
+    workingStyleBody={home.philosophy.workingStyleBody}
+  />
+
+  <Services
+    heading={home.services.heading}
+    intro={home.services.intro}
+    items={home.services.items}
+  />
+
+  <SupportOptions
+    heading={home.supportOptions.heading}
+    intro={home.supportOptions.intro}
+    items={home.supportOptions.items}
+  />
+
+  <Credentials
+    backgroundHeading={home.credentials.backgroundHeading}
+    resultsHeading={home.credentials.resultsHeading}
+    venueImage={home.credentials.venueImage}
+    venueImageAlt={home.credentials.venueImageAlt}
+    venueCaption={home.credentials.venueCaption}
+    background={home.credentials.background}
+    results={home.credentials.results}
+  />
+
+  <Rates
+    heading={home.rates.heading}
+    intro={home.rates.intro}
+    tiers={home.rates.tiers}
+    additionalBilling={home.rates.additionalBilling}
+    finalPricingNote={home.rates.finalPricingNote}
+  />
+
+  <PillarDirectory
+    heading={home.pillars.heading}
+    intro={home.pillars.intro}
+    items={home.pillars.items}
+  />
+
+  <QuoteBuilder
+    heading={home.conversation.heading}
+    lead={home.conversation.lead}
+    body={home.conversation.body}
+    email={site.email}
+    contactHubUrl={site.contactHubUrl}
+    responseExpectation={site.responseExpectation}
+  />
+</BaseLayout>

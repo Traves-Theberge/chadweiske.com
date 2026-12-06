@@ -1,0 +1,115 @@
+seo:
+  title: "Audio Software + Product UX & Synclavier Regen Case Study"
+  description: "Musician-centered product UX, audio-system reasoning, MIDI timing, and firmware/product-systems case study for Synclavier Digital's Synclavier Regen by Chad Weiske."
+  canonicalPath: "/audio-tech"
+  ogImage: "/images/foh-console-hero.jpg"
+  ogType: "article"
+  keywords:
+    - "Chad Weiske Synclavier Regen"
+    - "audio software product UX"
+    - "synthesizer firmware workflow"
+    - "MIDI timing architecture"
+    - "music technology consulting"
+
+hero:
+  eyebrow: "Audio Technology · Product UX & Systems"
+  title: "Audio Software + Product UX"
+  subtitle: "Musician-centered product work for instruments, effects, and creative audio tools"
+  paragraphs:
+    - "I work on audio software and hardware products where sound, interface, timing, and workflow need to function as one coherent experience."
+    - "My value is strongest where a product is musically ambitious and technically deep, but risks becoming harder to use than it needs to be. I help teams identify friction, clarify interaction, refine feature behavior, and make complex tools feel more intentional in the hands of real musicians."
+    - "My background combines audio-product work, firmware and systems analysis, synthesizer workflows, live sound, recording, sound design, automation, and musician-facing technical communication."
+
+contributions:
+  - code: "UX 01"
+    title: "Product behavior + feature definition"
+    description: "Define what a feature should actually do in use: its musical purpose, interaction model, constraints, edge cases, and place within the larger product — especially when a feature is technically possible but its user value or control model is still unclear."
+  - code: "UX 02"
+    title: "Instrument, effect + plugin workflow"
+    description: "Evaluate how musicians move through a tool in real use: parameter structure, modulation, sound-design flow, defaults, visual hierarchy, edit depth, discoverability, feedback, and creative momentum."
+  - code: "UX 03"
+    title: "Audio-system reasoning"
+    description: "Work across audio-product behavior involving timing, MIDI, control systems, effects, synthesis, sampling, routing, and real-time interaction — targeting behavior that feels stable, legible, and musically useful."
+  - code: "UX 04"
+    title: "Product refinement + usability review"
+    description: "Identify where a product becomes confusing, overloaded, brittle, or harder to use than its depth justifies: feature review, workflow analysis, interaction restructuring, terminology, release-readiness, and documentation."
+  - code: "UX 05"
+    title: "Technical communication"
+    description: "Translate between engineering, product, sound design, and users through feature descriptions, workflow documentation, demo support, internal specs, release notes, and language that reflects how musicians actually think."
+
+synclavierCaseStudy:
+  eyebrow: "Selected Case Study · Synclavier Digital"
+  title: "Synclavier Regen — Product + Systems Work"
+  subtitle: "Contract audio-firmware and product-systems work for a commercial digital synthesizer platform"
+  overview:
+    - "During a contract engagement with Synclavier Digital, I contributed to firmware-level and product-system work for the Synclavier Regen: a modern desktop synthesizer platform built around deep digital synthesis, sampling, effects, MIDI integration, and musician-facing hardware interaction."
+    - "My role sat between engineering analysis and musical usability: understanding an established product environment, improving specific workflows, and helping translate complex synthesis behavior into clearer interaction for musicians."
+  officialProductUrl: "https://www.synclavier.com/regen/"
+  scopes:
+    - code: "01"
+      title: "Firmware + system analysis"
+      description: "Largely self-directed analysis of an existing firmware and software environment across interconnected subsystems, musician-facing controls, and production hardware/software constraints."
+    - code: "02"
+      title: "Oscillator + modulation workflows"
+      description: "Contributed user-facing improvements around oscillator editing and modulation interaction — keeping synthesis depth intact while making sound-design navigation clearer and more responsive."
+    - code: "03"
+      title: "MIDI clock + timing behavior"
+      description: "Developed improvements to MIDI clock architecture and timing behavior, treating timing as a product-level concern reliable enough for real musicians, real sequencers, and real performance workflows."
+    - code: "04"
+      title: "Delay-system behavior"
+      description: "Contributed to delay-system implementations spanning both digital and analog-style behaviors, balancing musical expectation, interface behavior, and live/sound-design technical realities."
+    - code: "05"
+      title: "Product demonstrations + documentation"
+      description: "Participated in product demonstrations and investor-facing showcases, translating technical capabilities into practical musical terms alongside internal system documentation."
+  workingApproachBullets:
+    - "Musician-facing workflow and sound-design intent"
+    - "Firmware and product-system behavior"
+    - "MIDI, timing, and interaction design"
+    - "Synthesis and effects usability"
+    - "Technical communication for product and business contexts"
+  workingApproachClosing: "That overlap is where I work best: taking a complex audio tool seriously as both an engineering object and an instrument that must make sense in someone’s hands."
+  demonstrates:
+    - "Audio-product and firmware-system reasoning"
+    - "Self-directed analysis inside an established codebase and product environment"
+    - "Musician-centered UI and workflow thinking"
+    - "MIDI timing and real-time interaction awareness"
+    - "Audio-effects and synthesis-feature implementation"
+    - "Technical communication across engineering, product, demonstrations, and stakeholders"
+  engagementNote: "This case study intentionally covers only non-confidential aspects of the work. It does not disclose proprietary code, unreleased product plans, internal metrics, or implementation details."
+
+bestFitTeams:
+  - "Music-technology companies"
+  - "Synthesizer and instrument developers"
+  - "Plugin and effects teams"
+  - "Audio-software startups"
+  - "Hardware/software hybrid products"
+  - "Founders building creative tools"
+  - "Products with real depth but unclear interaction"
+  - "Teams needing stronger musician-facing product judgment"
+
+bestFitProducts:
+  - "Synthesizers and samplers"
+  - "Effects and sound-design tools"
+  - "MIDI, timing, and modulation-heavy products"
+  - "Sample manipulation workflows"
+  - "Metering and analysis tools"
+  - "Musician-facing control surfaces"
+  - "Hybrid hardware/software instruments"
+  - "Audio products approaching beta, release, or major workflow revision"
+
+whatYouHireFor:
+  - "You are not hiring me for cosmetic interface polish."
+  - "You are hiring me for product judgment grounded in musical literacy, technical fluency, real-world audio experience, and the ability to identify where a tool becomes less clear or less useful than it should be."
+  - "A creative tool can be technically impressive and still feel bad to use. I work on closing that gap."
+
+stages:
+  - title: "Early concept"
+    description: "Defining product purpose, core workflow, v1 boundaries, control models, and the difference between essential depth and feature accumulation."
+  - title: "Mid-development"
+    description: "Reviewing interaction, restructuring workflows, clarifying behavior, identifying friction, improving musician-facing language, and reducing avoidable ambiguity before release."
+  - title: "Refinement"
+    description: "Making an existing product clearer and more deliberate without flattening what makes it powerful."
+  - title: "Validation + communication"
+    description: "Testing features through real musical workflows; helping document, demonstrate, explain, and communicate the product in language users can understand."
+
+workingApproach: "My approach is direct, structured, and product-minded. I care about coherence between sound, control, interface, behavior, and user expectation. The best audio tools do not merely expose technical possibility; they make the right possibilities feel reachable."

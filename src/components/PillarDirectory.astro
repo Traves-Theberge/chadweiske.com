@@ -1,0 +1,65 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface PillarItem {
+  code: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  href: string;
+  cta: string;
+}
+
+interface Props {
+  heading: string;
+  intro: string;
+  items: PillarItem[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="bg-[#E6E5DD] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+  <div class="mx-auto max-w-[1440px]" data-reveal-group>
+    <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-reveal>
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+          07 / FULL PRACTICE
+        </p>
+        <h2 class="type-condensed mt-1.5 text-5xl text-[#181618] sm:text-6xl">
+          {heading}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-[#434043]">{intro}</p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          data-reveal
+          class="sonar-tile group flex flex-col justify-between p-6 sm:p-8"
+        >
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.18em] text-[#6F6C6E] uppercase">
+              {item.code}
+            </span>
+            <h3 class="type-condensed mt-3 text-4xl leading-[0.9] text-[#181618]">
+              {item.title}
+            </h3>
+            <p class="mt-3 text-sm font-medium text-[#181618]">{item.subtitle}</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#434043]">{item.description}</p>
+          </div>
+          <div class="mt-8">
+            <span class="sonar-cta text-[#181618]">
+              <span class="sonar-cta-text">{item.cta}</span>
+              <span class="sonar-cta-circle" aria-hidden="true">
+                <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+              </span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

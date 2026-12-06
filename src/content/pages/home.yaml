@@ -1,0 +1,170 @@
+seo:
+  title: "Chad Weiske — Live Sound + Event Production | Dallas–Fort Worth"
+  description: "Production management, live audio engineering, show advancing, and technical coordination for concerts, touring artists, venues, and complex live programs. Based in Dallas–Fort Worth."
+  canonicalPath: "/"
+  ogImage: "/images/foh-console-hero.jpg"
+  ogType: "website"
+  keywords:
+    - "Chad Weiske"
+    - "live sound engineer Dallas Fort Worth"
+    - "event production manager DFW"
+    - "FOH audio engineer"
+    - "show advancing"
+    - "Legacy Hall production manager"
+    - "audio technology"
+
+hero:
+  eyebrow: "Chad Weiske · Live Sound + Event Production"
+  headline: "Live Sound + Event Production"
+  subheadline: "Production management, audio engineering, and technical coordination for concerts, events, touring artists, and complex live programs."
+  promise: "I help events arrive prepared, run smoothly, and finish without unnecessary surprises."
+  intro: "My work covers production management, show advancing, live audio, technical coordination, contractor communication, artist support, and onsite execution for concerts, festivals, special events, touring artists, corporate programs, and technically demanding one-offs."
+  locationNote: "Based in Dallas–Fort Worth · Available for local and travel-based work"
+  heroImage: "/images/foh-console-hero.jpg"
+  heroImageAlt: "Front-of-house live mixing console illuminated in warm tungsten amber in a dark concert hall"
+  primaryCta: "Build an Inquiry Brief"
+  secondaryCta: "Direct Contact Hub"
+  atAGlance:
+    - label: "Best fit"
+      text: "Venues, promoters, touring artists, event producers, special programs, and technically complex productions."
+    - label: "Support windows"
+      text: "Advance-only, event-day execution, or continuity from planning through strike."
+    - label: "For a quote"
+      text: "Send the date, city or venue, event type, expected scale, scope, timeline, and budget range where available."
+
+philosophy:
+  heading: "What you are hiring for"
+  leadStatement: "Production problems are rarely technical in isolation."
+  paragraphs:
+    - "Most failures come from unclear ownership, missing information, unrealistic assumptions, weak communication, or issues discovered too late to solve cleanly."
+    - "My role is to reduce friction between artists, venues, crews, vendors, and stakeholders so the event can remain focused on execution rather than recovery."
+  workingStyleHeading: "Working style"
+  workingStyleLead: "Direct, calm, detail-aware, and artist-respectful."
+  workingStyleBody: "I optimize for clear expectations, realistic planning, strong communication, technical reliability, and adapting to change without creating unnecessary noise around it."
+
+services:
+  heading: "Services"
+  intro: "Accountable coverage across advancing, live audio, cross-department coordination, and live show leadership."
+  items:
+    - channel: "CH 01"
+      title: "Production Management"
+      summary: "End-to-end coordination for concerts, live events, special programming, and complex public-facing productions."
+      includes: "Includes advancing, staffing coordination, technical planning, vendor communication, artist logistics, schedule development, onsite oversight, and change management."
+      tags: ["Advancing", "Staffing", "Vendor Logistics", "Schedule", "Onsite Oversight"]
+    - channel: "CH 02"
+      title: "Show Advancing"
+      summary: "Pre-show communication that gets artists, crews, vendors, and venues aligned before load-in."
+      includes: "Includes review of artist needs, schedules, staffing, infrastructure, hospitality, technical details, and foreseeable risks."
+      tags: ["Artist Riders", "Load-In Plan", "Hospitality", "Risk Review"]
+    - channel: "CH 03"
+      title: "Live Audio Engineering"
+      summary: "FOH, monitor-world, stage-audio, and practical audio-system support for concerts, events, and touring productions."
+      includes: "Includes console operation, stage communication, patch and routing clarity, system deployment, troubleshooting, artist support, and maintaining a stable audio experience throughout the event."
+      tags: ["FOH", "Monitors", "Patch & Routing", "System Deployment"]
+    - channel: "CH 04"
+      title: "Technical Coordination"
+      summary: "Translation between creative goals and practical execution."
+      includes: "Includes stage plot and input-list review, backline and rental coordination, patch and routing planning, load-in and changeover design, and alignment across audio, lighting, video, and stage departments."
+      tags: ["Stage Plots", "Input Lists", "Backline & Rentals", "Changeovers"]
+    - channel: "CH 05"
+      title: "Event-Day Execution"
+      summary: "Calm, accountable leadership once the event is live."
+      includes: "Includes show flow, crew coordination, artist and representative support, timing shifts, onsite changes, cross-department communication, and real-time problem solving."
+      tags: ["Show Flow", "Crew Lead", "Real-Time Shifts", "Artist Support"]
+
+supportOptions:
+  heading: "Support options"
+  intro: "Engage for advance-only alignment, live event-day leadership, or single-point continuity from planning through strike."
+  items:
+    - step: "01"
+      title: "Pre-Production"
+      summary: "Planning and advancing before the event."
+      outcome: "Everyone arrives aligned, with fewer surprises."
+      deliverables: "Advance calls and notes, schedule structure, technical review, staffing coordination, and a risk or gap list."
+      tierId: "pre-production"
+      featured: false
+    - step: "02"
+      title: "Event Day"
+      summary: "Onsite production lead, live-audio support, or technical execution."
+      outcome: "The day runs tighter, calmer, and with clear ownership."
+      deliverables: "Onsite oversight, artist and crew coordination, timeline enforcement, audio or technical support, and real-time issue handling."
+      tierId: "event-day-full"
+      featured: false
+    - step: "03"
+      title: "Full Cycle"
+      summary: "Continuity from advance through strike."
+      outcome: "One accountable point person carrying the plan from early communication through final execution."
+      deliverables: "Advance-to-strike continuity, artist and vendor coordination, technical follow-through, onsite execution, and post-event closeout."
+      tierId: "full-cycle"
+      featured: true
+
+credentials:
+  backgroundHeading: "Selected background"
+  resultsHeading: "Selected results"
+  venueImage: "/images/venue-stage-rig.jpg"
+  venueImageAlt: "Concert venue overhead aluminum truss, dual line-array PA clusters, and warm tungsten stage lighting"
+  venueCaption: "HIGH-VOLUME VENUE & LIVE CONCERT PRODUCTION · NORTH TEXAS"
+  background:
+    - "Former Production Manager at Legacy Hall in North Texas, overseeing live-event production, audio systems, contractors, concert operations, artist support, and venue-wide technical logistics."
+    - "Extensive experience in live sound engineering, event production, technical direction, AV integration, recording, and systems support."
+    - "Worked across concert series, touring acts, outdoor events, corporate programming, private events, and high-volume venue operations."
+    - "Developed production workflows, system-deployment practices, staff training, and operational standards intended to improve consistency and reduce preventable show-day failures."
+  results:
+    - code: "01"
+      text: "Improved concert-production workflows and deployment practices for stronger repeatability, onboarding, equipment preservation, and operational consistency."
+    - code: "02"
+      text: "Implemented front-fill coverage improvements to support audience intelligibility."
+    - code: "03"
+      text: "Trained production staff across audio systems, event support, and technical operations."
+    - code: "04"
+      text: "Coordinated artists, contractors, venue stakeholders, vendors, and technical teams across diverse event formats."
+
+rates:
+  heading: "Rates"
+  intro: "Transparent starting rates for DFW live production and audio engineering. Select any row to pre-fill your inquiry brief below."
+  tiers:
+    - id: "pre-production"
+      service: "Pre-production / advance support"
+      rate: "$500"
+    - id: "event-day-half"
+      service: "Event day — half day, up to 6 hours"
+      rate: "$450"
+    - id: "event-day-full"
+      service: "Event day — full day, up to 10 hours"
+      rate: "$750"
+    - id: "full-cycle"
+      service: "Full-cycle event support"
+      rate: "$1,250"
+    - id: "custom"
+      service: "Multi-day, touring, or complex productions"
+      rate: "Custom quote"
+  additionalBilling: "Additional billing may apply for overtime, rush bookings under 72 hours, travel outside DFW, lodging, per diem, crew labor, rentals, and third-party vendor costs."
+  finalPricingNote: "Final pricing depends on event scale, timeline, staffing load, technical complexity, travel requirements, and the level of responsibility carried."
+
+pillars:
+  heading: "Across the full practice"
+  intro: "Audio technology, live production, and applied automation — explore Chad's studio work, music-tech product engineering, and live electronic performance EPK."
+  items:
+    - code: "01 / STUDIO"
+      title: "Studio Production + Mixing"
+      subtitle: "Hardware-led production, sound design, and mix finishing"
+      description: "Elektron, Squarp Hapax, PolyBrute, Tasty Chips GR-1, Eurorack modular, re-amping chains, StudioLive 32R, and REAPER. Remote stems & full mixes."
+      href: "/studio"
+      cta: "Explore Studio & Gear"
+    - code: "02 / PRODUCT"
+      title: "Audio Software + Synclavier Regen"
+      subtitle: "Musician-centered product UX, firmware & audio-system reasoning"
+      description: "Contract firmware and product-systems work for Synclavier Digital's Synclavier Regen, plus workflow consulting for synth, plugin, and audio-tool teams."
+      href: "/audio-tech"
+      cta: "Read Case Study"
+    - code: "03 / ARTIST"
+      title: "EPK / Live Electronic Performer"
+      subtitle: "Laptop-free hardware sets, discography & rig rundowns"
+      description: "Four live hardware formats (30–90 min), streaming catalog across Spotify & Bandcamp, production credits, technical stage rider, and YouTube rig rundowns."
+      href: "/epk"
+      cta: "Open EPK & Music"
+
+conversation:
+  heading: "Start a conversation"
+  lead: "Early-stage conversations are welcome, even when the venue, staffing plan, technical requirements, or event scope are still taking shape."
+  body: "Send the outline, dates, location, rough scale, and the support you think you need — copy your structured brief, email Chad directly, or open the Linktree booking form."

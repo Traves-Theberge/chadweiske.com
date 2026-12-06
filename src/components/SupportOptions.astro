@@ -1,0 +1,118 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface SupportOption {
+  step: string;
+  title: string;
+  summary: string;
+  outcome: string;
+  deliverables: string;
+  tierId: string;
+  featured?: boolean;
+}
+
+interface Props {
+  heading: string;
+  intro: string;
+  items: SupportOption[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section id="support" class="scroll-mt-24 bg-[#E6E5DD] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+  <div class="mx-auto max-w-[1440px]" data-reveal-group>
+    <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-reveal>
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+          03 / SUPPORT WINDOWS
+        </p>
+        <h2 class="type-condensed mt-1.5 text-5xl text-[#181618] sm:text-6xl">
+          {heading}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-[#434043]">{intro}</p>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-3">
+      {items.map((option) => (
+        <article
+          data-reveal
+          class={`flex flex-col justify-between p-6 sm:p-8 ${
+            option.featured ? 'sonar-tile-solid' : 'sonar-tile text-[#181618]'
+          }`}
+        >
+          <div>
+            <div class="flex items-start justify-between">
+              <span
+                class={`type-condensed text-7xl leading-[0.8] ${
+                  option.featured ? 'text-[#E6E5DD]/25' : 'text-[#181618]/18'
+                }`}
+              >
+                {option.step}
+              </span>
+              {option.featured && (
+                <span class="rounded-full border border-dashed border-[#E6E5DD]/45 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#E6E5DD] uppercase">
+                  End-to-End
+                </span>
+              )}
+            </div>
+
+            <h3 class="type-condensed mt-6 text-4xl leading-none">
+              {option.title}
+            </h3>
+            <p
+              class={`mt-2 text-sm ${
+                option.featured ? 'text-[#E6E5DD]/75' : 'text-[#434043]'
+              }`}
+            >
+              {option.summary}
+            </p>
+
+            <div
+              class={`mt-6 border-t border-dashed pt-4 ${
+                option.featured ? 'border-[#E6E5DD]/25' : 'border-[#181618]/30'
+              }`}
+            >
+              <p class="font-mono text-[10px] tracking-[0.16em] uppercase opacity-65">
+                Outcome
+              </p>
+              <p class="mt-1.5 text-sm leading-relaxed font-medium">
+                {option.outcome}
+              </p>
+            </div>
+
+            <div class="mt-4">
+              <p class="font-mono text-[10px] tracking-[0.16em] uppercase opacity-65">
+                Typical Deliverables
+              </p>
+              <p
+                class={`mt-1.5 text-sm leading-relaxed ${
+                  option.featured ? 'text-[#E6E5DD]/75' : 'text-[#434043]'
+                }`}
+              >
+                {option.deliverables}
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-2">
+            <button
+              type="button"
+              data-select-scope={option.tierId}
+              data-select-inquiry="Live Sound / Event Production"
+              class={`sonar-cta ${option.featured ? 'text-[#E6E5DD]' : 'text-[#181618]'}`}
+            >
+              <span class="sonar-cta-text">Select for Quote</span>
+              <span class="sonar-cta-circle" aria-hidden="true">
+                <ArrowRight
+                  class={`h-3 w-3 ${option.featured ? 'text-[#181618]' : 'text-[#E6E5DD]'}`}
+                />
+              </span>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

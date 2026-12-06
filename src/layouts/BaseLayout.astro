@@ -1,0 +1,106 @@
+---
+import { getEntry } from 'astro:content';
+import '../styles/global.css';
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type {
+  BreadcrumbItem,
+  MusicReleaseSchemaItem,
+  PageSeoInput,
+  ServiceSchemaItem,
+} from '../lib/seo';
+
+interface Props {
+  seo: PageSeoInput;
+  breadcrumbs: BreadcrumbItem[];
+  services?: ServiceSchemaItem[];
+  musicReleases?: MusicReleaseSchemaItem[];
+  darkHeroHeader?: boolean;
+}
+
+const {
+  seo,
+  breadcrumbs,
+  services,
+  musicReleases,
+  darkHeroHeader = false,
+} = Astro.props;
+
+const siteEntry = await getEntry('site', 'global');
+if (!siteEntry) {
+  throw new Error('Missing src/content/site/global.yaml');
+}
+const site = siteEntry.data;
+const siteSeoConfig = {
+  brandName: site.brandName,
+  handle: site.handle,
+  tagline: site.tagline,
+  email: site.email,
+  location: site.location,
+  siteUrl: site.siteUrl,
+  defaultOgImage: site.defaultOgImage,
+  avatar: site.avatar,
+  sameAs: site.socials.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <SEOHead
+      site={siteSeoConfig}
+      seo={seo}
+      breadcrumbs={breadcrumbs}
+      services={services}
+      musicReleases={musicReleases}
+    />
+  </head>
+  <body class="min-h-screen bg-[#E6E5DD] text-[#181618] antialiased">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#181618] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#E6E5DD]"
+    >
+      Skip to content
+    </a>
+
+    <Header
+      brandName={site.brandName}
+      nav={site.nav}
+      currentPath={Astro.url.pathname}
+      darkHeroHeader={darkHeroHeader}
+    />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer
+      brandName={site.brandName}
+      tagline={site.tagline}
+      location={site.location}
+      email={site.email}
+      contactHubUrl={site.contactHubUrl}
+      nav={site.nav}
+      socials={site.socials}
+    />
+
+    <script>
+      import { initMotion, teardownMotion } from '../lib/motion';
+
+      initMotion();
+      document.addEventListener('astro:before-swap', teardownMotion);
+      document.addEventListener('astro:after-swap', initMotion);
+    </script>
+  </body>
+</html>

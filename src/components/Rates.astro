@@ -1,0 +1,66 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface RateTier {
+  id: string;
+  service: string;
+  rate: string;
+}
+
+interface Props {
+  heading: string;
+  intro: string;
+  tiers: RateTier[];
+  additionalBilling: string;
+  finalPricingNote: string;
+}
+
+const { heading, intro, tiers, additionalBilling, finalPricingNote } = Astro.props;
+---
+
+<section id="rates" class="scroll-mt-24 bg-[#E6E5DD] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+  <div class="mx-auto max-w-[1440px]" data-reveal-group>
+    <div class="sonar-tile p-6 sm:p-10">
+      <div class="flex flex-col justify-between gap-4 border-b border-dashed border-[#181618]/35 pb-7 md:flex-row md:items-end" data-reveal>
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+            06 / TRANSPARENT PRICING
+          </p>
+          <h2 class="type-condensed mt-1.5 text-5xl text-[#181618] sm:text-6xl">
+            {heading}
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-[#434043]">{intro}</p>
+      </div>
+
+      <div data-reveal class="divide-y divide-dashed divide-[#181618]/30">
+        {tiers.map((tier) => (
+          <button
+            type="button"
+            data-select-scope={tier.id}
+            data-select-inquiry="Live Sound / Event Production"
+            class="group flex w-full items-baseline justify-between gap-4 px-2 py-5 text-left transition hover:bg-[#181618] hover:px-4 hover:text-[#E6E5DD]"
+          >
+            <span class="type-condensed text-2xl sm:text-3xl">
+              {tier.service}
+            </span>
+            <span class="flex shrink-0 items-center gap-4">
+              <span class="font-mono text-base font-medium sm:text-lg">
+                {tier.rate}
+              </span>
+              <ArrowRight
+                class="hidden h-4 w-4 transition group-hover:translate-x-1 sm:block"
+                aria-hidden="true"
+              />
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div data-reveal class="mt-6 grid gap-6 border-t border-dashed border-[#181618]/30 pt-6 text-xs leading-relaxed text-[#434043] sm:grid-cols-2 sm:text-sm">
+        <p>{additionalBilling}</p>
+        <p>{finalPricingNote}</p>
+      </div>
+    </div>
+  </div>
+</section>

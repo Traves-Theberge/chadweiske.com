@@ -1,0 +1,200 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface Props {
+  brandName: string;
+  avatar: string;
+  heroImage: string;
+  venueImage: string;
+  leadStatement: string;
+  paragraphs: string[];
+  workingStyleLead: string;
+  workingStyleBody: string;
+}
+
+const {
+  brandName,
+  avatar,
+  heroImage,
+  venueImage,
+  leadStatement,
+  paragraphs,
+  workingStyleLead,
+  workingStyleBody,
+} = Astro.props;
+---
+
+<section class="bg-[#E6E5DD] px-4 py-6 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[1440px] space-y-4" data-reveal-group>
+    <!-- ROW 1: 4-Column Sonar Editorial Bento Grid (exact ref_sonar_music.png top row) -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Tile 1: Media Card -> Services -->
+      <a
+        href="#services"
+        data-reveal
+        class="sonar-media-card group flex aspect-[4/3] flex-col justify-end p-5 text-[#F3F2EC]"
+      >
+        <img
+          src={heroImage}
+          alt="Front-of-house live audio mixing console"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover opacity-85"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121113]/90 via-[#121113]/20 to-transparent"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10">
+          <p class="type-condensed text-3xl leading-none">LIVE SOUND</p>
+          <p class="mt-1 font-mono text-[10px] tracking-[0.16em] text-[#E6E5DD]/80 uppercase">
+            FOH · MONITORS · ADVANCING
+          </p>
+        </div>
+      </a>
+
+      <!-- Tile 2: Dashed Monumental Index Card (exact Sonar "ADVERTISING (12) / 02" tile) -->
+      <a
+        href="#services"
+        data-reveal
+        class="sonar-tile group flex aspect-[4/3] flex-col justify-between p-5 text-[#181618]"
+      >
+        <div class="flex items-start justify-between">
+          <p class="type-condensed text-2xl leading-none">
+            PRODUCTION <span class="align-top font-mono text-[11px] font-normal">(05)</span>
+          </p>
+          <span class="font-mono text-[10px] tracking-[0.14em] text-[#6F6C6E] uppercase">
+            DFW + TRAVEL
+          </span>
+        </div>
+        <div class="flex items-end justify-between">
+          <span class="font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase transition group-hover:translate-x-1">
+            View Capabilities →
+          </span>
+          <span class="type-condensed text-[7.5rem] leading-[0.76] tracking-tight sm:text-[8.5rem]">
+            01
+          </span>
+        </div>
+      </a>
+
+      <!-- Tile 3: Media Card -> Legacy Hall & Results -->
+      <a
+        href="#background"
+        data-reveal
+        class="sonar-media-card group flex aspect-[4/3] flex-col justify-end p-5 text-[#F3F2EC]"
+      >
+        <img
+          src={venueImage}
+          alt="Live concert hall stage truss and line-array PA clusters"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover opacity-85"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121113]/90 via-[#121113]/20 to-transparent"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10">
+          <p class="type-condensed text-3xl leading-none">LEGACY HALL</p>
+          <p class="mt-1 font-mono text-[10px] tracking-[0.16em] text-[#E6E5DD]/80 uppercase">
+            FORMER PRODUCTION MANAGER
+          </p>
+        </div>
+      </a>
+
+      <!-- Tile 4: Solid Ink Card -> Studio + Synclavier -->
+      <a
+        href="/studio"
+        data-reveal
+        class="sonar-tile-solid group flex aspect-[4/3] flex-col justify-between p-5"
+      >
+        <div class="flex items-start justify-between">
+          <span class="font-mono text-[10px] tracking-[0.16em] text-[#E5A43B] uppercase">
+            STUDIO + AUDIO TECH
+          </span>
+          <span class="font-mono text-[10px] text-[#E6E5DD]/60">02 / 03</span>
+        </div>
+        <div>
+          <p class="type-condensed text-3xl leading-none text-[#E6E5DD]">
+            STUDIO + SYNTHS
+          </p>
+          <p class="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#E6E5DD]/70 uppercase">
+            ELEKTRON · REAPER · SYNCLAVIER REGEN
+          </p>
+        </div>
+      </a>
+    </div>
+
+    <!-- ROW 2: Asymmetric Craft Manifesto + Monochrome Portrait + Bio Tile (exact ref_sonar_music.png bottom row!) -->
+    <div class="grid gap-4 lg:grid-cols-12">
+      <!-- Left 7 cols: The Craft Dashed Editorial Panel -->
+      <article
+        data-reveal
+        class="sonar-tile flex flex-col justify-between p-8 text-center sm:p-12 lg:col-span-7"
+      >
+        <p class="font-mono text-[11px] tracking-[0.22em] text-[#434043] uppercase">
+          THE CRAFT
+        </p>
+
+        <div class="my-8 sm:my-10">
+          <h2 class="text-[#181618]">
+            <span class="block">
+              <span class="type-serif-accent mr-2 text-4xl sm:text-5xl lg:text-6xl">the</span>
+              <span class="type-condensed text-5xl sm:text-7xl lg:text-[5.5rem]">CRAFT</span>
+              <span class="type-serif-accent mx-2 text-4xl sm:text-5xl lg:text-6xl">of</span>
+              <span class="type-condensed text-5xl sm:text-7xl lg:text-[5.5rem]">LIVE SOUND</span>
+            </span>
+            <span class="mt-1 block">
+              <span class="type-serif-accent mr-2 text-4xl sm:text-5xl lg:text-6xl">and</span>
+              <span class="type-condensed text-5xl sm:text-7xl lg:text-[5.5rem]">EVENT EXECUTION</span>
+            </span>
+          </h2>
+        </div>
+
+        <div class="mx-auto max-w-xl space-y-3 text-sm leading-relaxed text-[#434043] sm:text-base">
+          <p class="font-medium text-[#181618]">{leadStatement}</p>
+          {paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </article>
+
+      <!-- Middle 2.5 cols -> 3 cols: Chad's Real High-Contrast Monochrome Portrait -->
+      <div
+        data-reveal
+        class="sonar-media-card min-h-[340px] lg:col-span-3"
+      >
+        <img
+          src={avatar}
+          alt={brandName}
+          loading="lazy"
+          class="h-full w-full object-cover object-[18%_center]"
+        />
+      </div>
+
+      <!-- Right 2 cols: Senior Production Manager Profile Card (exact "ANDY STEWART" Sonar card!) -->
+      <aside
+        data-reveal
+        class="sonar-tile flex flex-col items-center justify-between p-6 text-center sm:p-7 lg:col-span-2"
+      >
+        <p class="font-mono text-[10px] tracking-[0.18em] text-[#434043] uppercase">
+          PRODUCTION MANAGER
+        </p>
+
+        <div class="my-6">
+          <h3 class="type-condensed text-4xl leading-[0.88] text-[#181618] sm:text-5xl">
+            CHAD<br />WEISKE
+          </h3>
+          <p class="mt-4 text-xs leading-relaxed text-[#434043]">
+            {workingStyleLead} {workingStyleBody}
+          </p>
+        </div>
+
+        <a href="/epk" class="sonar-cta text-[#181618]">
+          <span class="sonar-cta-text">Explore</span>
+          <span class="sonar-cta-circle" aria-hidden="true">
+            <ArrowRight class="h-3 w-3 text-[#E6E5DD]" />
+          </span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
