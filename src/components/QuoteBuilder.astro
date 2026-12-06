@@ -256,6 +256,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
     type InquiryType,
   } from '../lib/brief';
   import { studioAudio } from '../lib/audioEngine';
+  import { jumpToTarget } from '../lib/motion';
 
   function initInquiryForm() {
     const root = document.getElementById('quote-builder-root');
@@ -351,7 +352,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
       e.preventDefault();
       const brief = readBrief();
       if (studioAudio.isRunning()) studioAudio.playClick(760);
-      statusLive.textContent = 'Opening your email draft...';
+      statusLive.textContent = `Draft ready for ${email} — opening email app...`;
       window.location.href = buildMailtoHref(email, brief);
     });
 
@@ -363,7 +364,8 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
         syncTierOptions(scope);
         refreshAdvisories();
         if (studioAudio.isRunning()) studioAudio.playClick(700);
-        document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
+        jumpToTarget('#brief');
+        history.replaceState(null, '', '#brief');
         statusLive.textContent = `Selected: ${tierEl.options[tierEl.selectedIndex]?.text || scope}`;
       });
     });

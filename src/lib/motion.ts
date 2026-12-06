@@ -7,12 +7,18 @@ export function teardownMotion(): void {
   observer = null;
 }
 
-function scrollToHashTarget(hash: string, smooth: boolean): boolean {
+export function jumpToTarget(hash: string): boolean {
   if (!hash || hash === '#') return false;
+  if (hash === '#top') {
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new Event('scroll'));
+    return true;
+  }
+
   const target = document.querySelector<HTMLElement>(hash);
   if (!target) return false;
 
-  // If targeting a specific expandable service row, open it and close siblings BEFORE calculating scroll offset
+  // If targeting an expandable service row, open it and collapse siblings first
   if (target instanceof HTMLDetailsElement) {
     const parent = target.parentElement;
     if (parent) {
@@ -24,17 +30,15 @@ function scrollToHashTarget(hash: string, smooth: boolean): boolean {
     }
   }
 
-  // Exact offset accounting for floating header (top-4 + h-14 = 72px + 20px breathing room)
+  // Exact pixel landing directly below the floating header (instant, zero crawl lag)
   const HEADER_OFFSET = 92;
   const top = Math.max(
     0,
     Math.round(target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET),
   );
 
-  window.scrollTo({
-    top,
-    behavior: smooth ? 'smooth' : 'auto',
-  });
+  window.scrollTo(0, top);
+  window.dispatchEvent(new Event('scroll'));
   return true;
 }
 
@@ -46,7 +50,7 @@ export function initMotion(): void {
     '(prefers-reduced-motion: reduce)',
   ).matches;
 
-  // Lightweight IntersectionObserver reveals
+  // Crisp fast reveals for below-the-fold elements
   const revealNodes = Array.from(
     document.querySelectorAll<HTMLElement>('[data-reveal]'),
   );
@@ -75,14 +79,14 @@ export function initMotion(): void {
     }
   }
 
-  // Handle initial hash if page loaded with #service-... or #brief
+  // Handle initial hash if arriving from another page (e.g. /studio -> /#brief or /audio-tech#synclavier)
   if (window.location.hash) {
     requestAnimationFrame(() => {
-      scrollToHashTarget(window.location.hash, false);
+      jumpToTarget(window.location.hash);
     });
   }
 
-  // Deterministic click handler for all same-page hash anchors (e.g. #services, /#brief, #service-live-audio-engineering)
+  // Instant, deterministic navigation for all same-page hash links
   document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const url = new URL(link.href, window.location.origin);
@@ -92,7 +96,7 @@ export function initMotion(): void {
           window.location.pathname.replace(/\/+$/, '');
       if (!samePage || !url.hash) return;
 
-      const handled = scrollToHashTarget(url.hash, !prefersReduced);
+      const handled = jumpToTarget(url.hash);
       if (handled) {
         e.preventDefault();
         history.replaceState(null, '', url.hash);
