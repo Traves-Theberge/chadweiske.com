@@ -100,9 +100,9 @@ function isActive(href: string, current: string): boolean {
   <!-- Mobile Navigation Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="mx-auto mt-2 hidden max-w-[1440px] rounded-[13px] border border-dashed border-[#181618]/45 bg-[#E6E5DD] px-5 py-5 text-[#181618] shadow-xl md:hidden"
+    class="mx-auto mt-2 hidden max-w-[1440px] rounded-[13px] border border-dashed border-[#E6E5DD]/40 bg-[#0F0E10]/96 px-5 py-5 text-[#E6E5DD] shadow-2xl backdrop-blur-xl md:hidden"
   >
-    <nav class="flex flex-col divide-y divide-dashed divide-[#181618]/25" aria-label="Mobile navigation">
+    <nav class="flex flex-col divide-y divide-dashed divide-[#E6E5DD]/20" aria-label="Mobile navigation">
       {nav.map((item) => {
         const active = isActive(item.href, currentPath);
         return (
@@ -110,7 +110,7 @@ function isActive(href: string, current: string): boolean {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class={`type-condensed py-3 text-3xl transition ${
-              active ? 'text-[#181618]' : 'text-[#434043] hover:text-[#181618]'
+              active ? 'text-[#F3F2EC]' : 'text-[#A8A69F] hover:text-[#F3F2EC]'
             }`}
           >
             {item.label}
@@ -119,7 +119,7 @@ function isActive(href: string, current: string): boolean {
       })}
       <a
         href="/#brief"
-        class="pt-4 font-mono text-xs tracking-[0.14em] text-[#181618] uppercase"
+        class="pt-4 font-mono text-xs tracking-[0.14em] text-[#E6E5DD] uppercase"
       >
         Start a Conversation →
       </a>

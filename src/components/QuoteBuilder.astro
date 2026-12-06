@@ -14,8 +14,8 @@ interface Props {
 const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro.props;
 ---
 
-<section id="brief" class="scroll-mt-24 bg-[#E6E5DD] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-  <div class="mx-auto max-w-[1440px]" data-reveal-group>
+<section id="brief" class="scroll-mt-24 bg-[#0F0E10] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+  <div class="mx-auto max-w-[1440px]">
     <div
       id="quote-builder-root"
       data-email={email}
@@ -24,24 +24,24 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
       <!-- Left: Minimal Editorial Intro & Direct Channels -->
       <div data-reveal class="sonar-tile flex flex-col justify-between p-7 sm:p-10 lg:col-span-5">
         <div>
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
             08 / CONTACT &amp; BOOKING
           </p>
-          <h2 class="type-condensed mt-2 text-5xl text-[#181618] sm:text-6xl">
+          <h2 class="type-condensed mt-2 text-5xl text-[#F3F2EC] sm:text-6xl">
             {heading}
           </h2>
-          <p class="mt-5 text-base leading-relaxed font-medium text-[#181618]">
+          <p class="mt-5 text-base leading-relaxed font-medium text-[#F3F2EC]">
             {lead}
           </p>
-          <p class="mt-3 text-sm leading-relaxed text-[#434043]">
+          <p class="mt-3 text-sm leading-relaxed text-[#A8A69F]">
             {body}
           </p>
         </div>
 
-        <div class="mt-10 space-y-4 border-t border-dashed border-[#181618]/30 pt-6">
+        <div class="mt-10 space-y-4 border-t border-dashed border-[#E6E5DD]/25 pt-6">
           <a
             href={`mailto:${email}`}
-            class="group flex items-center justify-between border-b border-dashed border-[#181618]/40 pb-3 text-base font-medium text-[#181618] transition hover:border-[#181618]"
+            class="group flex items-center justify-between border-b border-dashed border-[#E6E5DD]/35 pb-3 text-base font-medium text-[#F3F2EC] transition hover:border-[#F3F2EC]"
           >
             <span>{email}</span>
             <Icon name="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -51,19 +51,19 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
             href={contactHubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex items-center justify-between border-b border-dashed border-[#181618]/30 pb-3 font-mono text-xs tracking-wider text-[#434043] uppercase transition hover:border-[#181618] hover:text-[#181618]"
+            class="group flex items-center justify-between border-b border-dashed border-[#E6E5DD]/25 pb-3 font-mono text-xs tracking-wider text-[#A8A69F] uppercase transition hover:border-[#E6E5DD] hover:text-[#F3F2EC]"
           >
             <span>Linktree Contact Form</span>
             <Icon name="arrow-up-right" class="h-4 w-4" />
           </a>
 
-          <p class="pt-1 font-mono text-[11px] text-[#6F6C6E]">
+          <p class="pt-1 font-mono text-[11px] text-[#787670]">
             {responseExpectation}
           </p>
         </div>
       </div>
 
-      <!-- Right: Clean Minimal Inquiry Form (No Preview Box Clutter) -->
+      <!-- Right: Clean Minimal Dark-Ink Inquiry Form -->
       <form
         id="quote-builder-form"
         data-reveal
@@ -72,13 +72,13 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
       >
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="qb-inquiry-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-inquiry-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Inquiry Type
             </label>
             <select
               id="qb-inquiry-type"
               name="inquiryType"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             >
               {INQUIRY_TYPES.map((type) => (
                 <option value={type}>{type}</option>
@@ -87,13 +87,13 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
           </div>
 
           <div id="qb-tier-wrapper">
-            <label for="qb-tier" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-tier" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Scope / Starting Rate
             </label>
             <select
               id="qb-tier"
               name="tierId"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             >
               {LIVE_SOUND_TIERS.map((tier) => (
                 <option value={tier.id} selected={tier.id === 'full-cycle'}>
@@ -106,7 +106,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="qb-name" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-name" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Name
             </label>
             <input
@@ -114,12 +114,12 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
               name="name"
               type="text"
               placeholder="Your name"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
 
           <div>
-            <label for="qb-org" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-org" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Organization / Venue
             </label>
             <input
@@ -127,26 +127,26 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
               name="organization"
               type="text"
               placeholder="Venue, artist, or company"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="qb-date" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-date" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Date / Timeframe
             </label>
             <input
               id="qb-date"
               name="eventDate"
               type="date"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
 
           <div>
-            <label for="qb-location" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-location" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               City or Venue Location
             </label>
             <input
@@ -154,20 +154,20 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
               name="location"
               type="text"
               placeholder="Dallas–Fort Worth, Austin, Remote..."
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3">
           <div>
-            <label for="qb-event-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-event-type" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Event / Format
             </label>
             <select
               id="qb-event-type"
               name="eventType"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             >
               <option value="">Still taking shape</option>
               <option value="Concert / Live Music">Concert / Live Music</option>
@@ -181,13 +181,13 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
           </div>
 
           <div>
-            <label for="qb-scale" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-scale" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Expected Scale
             </label>
             <select
               id="qb-scale"
               name="expectedScale"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             >
               <option value="">TBD</option>
               <option value="Intimate (Under 250)">Under 250</option>
@@ -199,7 +199,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
           </div>
 
           <div>
-            <label for="qb-budget" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+            <label for="qb-budget" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
               Budget Range
             </label>
             <input
@@ -207,13 +207,13 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
               name="budgetRange"
               type="text"
               placeholder="Optional"
-              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+              class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label for="qb-notes" class="block font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+          <label for="qb-notes" class="block font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
             Outline / Details
           </label>
           <textarea
@@ -221,7 +221,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
             name="notes"
             rows="3"
             placeholder="Share rough dates, timeline, scope, links, or questions..."
-            class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#181618]/45 bg-[#EEEDE7] px-3.5 py-2.5 text-sm text-[#181618] placeholder-[#6F6C6E] focus:border-solid focus:border-[#181618] focus:outline-none"
+            class="mt-1.5 w-full rounded-[10px] border border-dashed border-[#E6E5DD]/35 bg-[#171619] px-3.5 py-2.5 text-sm text-[#F3F2EC] placeholder-[#787670] focus:border-solid focus:border-[#E6E5DD] focus:outline-none"
           ></textarea>
         </div>
 
@@ -230,7 +230,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
         <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button
             type="submit"
-            class="inline-flex items-center gap-2.5 rounded-full bg-[#181618] px-6 py-3 font-mono text-xs tracking-[0.14em] text-[#E6E5DD] uppercase transition hover:opacity-85"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#E6E5DD] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F0E10] uppercase transition hover:bg-white"
           >
             <span>Send Inquiry</span>
             <Icon name="arrow-right" class="h-3.5 w-3.5" />
@@ -239,7 +239,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
           <p
             id="qb-status-live"
             aria-live="polite"
-            class="font-mono text-[11px] text-[#434043]"
+            class="font-mono text-[11px] text-[#A8A69F]"
           ></p>
         </div>
       </form>
@@ -322,7 +322,7 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
       advisoriesEl.innerHTML = brief.advisories
         .map(
           (a) =>
-            `<p class="rounded-[10px] border border-dashed border-[#181618]/45 bg-[#181618]/5 px-3.5 py-2 font-mono text-[11px] text-[#181618]">Note: ${a.message}</p>`,
+            `<p class="rounded-[10px] border border-dashed border-[#E6E5DD]/40 bg-white/5 px-3.5 py-2 font-mono text-[11px] text-[#F3F2EC]">Note: ${a.message}</p>`,
         )
         .join('');
     }
@@ -372,5 +372,4 @@ const { heading, lead, body, email, contactHubUrl, responseExpectation } = Astro
   }
 
   initInquiryForm();
-  document.addEventListener('astro:after-swap', initInquiryForm);
 </script>

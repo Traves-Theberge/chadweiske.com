@@ -25,22 +25,22 @@ function slugify(text: string): string {
 }
 ---
 
-<section id="services" class="scroll-mt-24 bg-[#E6E5DD] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+<section id="services" class="scroll-mt-24 bg-[#0F0E10] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
   <div class="mx-auto max-w-[1440px]">
     <div class="sonar-tile p-6 sm:p-10">
-      <div class="flex flex-col justify-between gap-4 border-b border-dashed border-[#181618]/35 pb-7 md:flex-row md:items-end">
+      <div class="flex flex-col justify-between gap-4 border-b border-dashed border-[#E6E5DD]/25 pb-7 md:flex-row md:items-end">
         <div>
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
             02 / CAPABILITIES
           </p>
-          <h2 class="type-condensed mt-2 text-5xl text-[#181618] sm:text-6xl">
+          <h2 class="type-condensed mt-2 text-5xl text-[#F3F2EC] sm:text-6xl">
             {heading}
           </h2>
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-[#434043]">{intro}</p>
+        <p class="max-w-md text-sm leading-relaxed text-[#A8A69F]">{intro}</p>
       </div>
 
-      <div class="divide-y divide-dashed divide-[#181618]/30">
+      <div class="divide-y divide-dashed divide-[#E6E5DD]/22">
         {items.map((item, idx) => (
           <details
             id={`service-${slugify(item.title)}`}
@@ -49,18 +49,18 @@ function slugify(text: string): string {
           >
             <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 [&::-webkit-details-marker]:hidden">
               <div class="grid flex-1 gap-2 md:grid-cols-12 md:items-baseline">
-                <span class="font-mono text-[11px] tracking-[0.14em] text-[#6F6C6E] md:col-span-2">
+                <span class="font-mono text-[11px] tracking-[0.14em] text-[#787670] md:col-span-2">
                   {item.channel}
                 </span>
-                <h3 class="type-condensed text-3xl text-[#181618] transition group-hover:opacity-70 sm:text-4xl md:col-span-5">
+                <h3 class="type-condensed text-3xl text-[#F3F2EC] transition group-hover:opacity-75 sm:text-4xl md:col-span-5">
                   {item.title}
                 </h3>
-                <p class="text-sm text-[#434043] md:col-span-5">
+                <p class="text-sm text-[#A8A69F] md:col-span-5">
                   {item.summary}
                 </p>
               </div>
               <span
-                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-[#181618]/45 text-[#181618] transition duration-200 group-open:rotate-45 group-open:bg-[#181618] group-open:text-[#E6E5DD]"
+                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-[#E6E5DD]/40 text-[#F3F2EC] transition duration-200 group-open:rotate-45 group-open:bg-[#E6E5DD] group-open:text-[#0F0E10]"
                 aria-hidden="true"
               >
                 <Icon name="plus" class="h-4 w-4" />
@@ -70,12 +70,12 @@ function slugify(text: string): string {
             <div class="mt-5 grid gap-4 md:grid-cols-12">
               <div class="md:col-span-2"></div>
               <div class="md:col-span-10">
-                <p class="max-w-2xl text-sm leading-relaxed text-[#434043]">
+                <p class="max-w-2xl text-sm leading-relaxed text-[#C9C7BF]">
                   {item.includes}
                 </p>
                 <div class="mt-4 flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
-                    <span class="rounded-full border border-dashed border-[#181618]/35 px-3 py-0.5 font-mono text-[10px] tracking-wider text-[#181618] uppercase">
+                    <span class="rounded-full border border-dashed border-[#E6E5DD]/30 px-3 py-0.5 font-mono text-[10px] tracking-wider text-[#E6E5DD] uppercase">
                       {tag}
                     </span>
                   ))}

@@ -23,23 +23,23 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
   ]}
   musicReleases={epk.selectedCatalog}
 >
-  <section class="bg-[#E6E5DD] px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8">
-    <div class="mx-auto max-w-[1440px] space-y-6" data-reveal-group>
+  <section class="bg-[#0F0E10] px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8">
+    <div class="mx-auto max-w-[1440px] space-y-6">
       <!-- EPK Hero Split -->
       <div class="grid gap-4 lg:grid-cols-12">
         <div data-reveal class="sonar-tile flex flex-col justify-between p-7 sm:p-12 lg:col-span-8">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.22em] text-[#6F6C6E] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.22em] text-[#787670] uppercase">
               {epk.hero.eyebrow}
             </p>
-            <h1 class="type-condensed mt-3 text-6xl text-[#181618] sm:text-8xl">
+            <h1 class="type-condensed mt-3 text-6xl text-[#F3F2EC] sm:text-8xl">
               {epk.hero.name}
             </h1>
-            <p class="mt-3 font-mono text-xs tracking-[0.14em] text-[#434043] uppercase">
+            <p class="mt-3 font-mono text-xs tracking-[0.14em] text-[#A8A69F] uppercase">
               {epk.hero.roles}
             </p>
-            <p class="mt-4 text-base font-medium text-[#181618]">{epk.hero.tagline}</p>
-            <div class="mt-4 space-y-3 text-sm leading-relaxed text-[#434043] sm:text-base">
+            <p class="mt-4 text-base font-medium text-[#F3F2EC]">{epk.hero.tagline}</p>
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-[#A8A69F] sm:text-base">
               {epk.hero.bio.map((p) => (
                 <p>{p}</p>
               ))}
@@ -47,15 +47,15 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           </div>
 
           <div class="mt-8 flex flex-wrap items-center gap-6">
-            <a href="/?inquiry=epk#brief" class="sonar-cta text-[#181618]">
+            <a href="/?inquiry=epk#brief" class="sonar-cta text-[#F3F2EC]">
               <span class="sonar-cta-text">Book Live Set / Workshop</span>
               <span class="sonar-cta-circle" aria-hidden="true">
-                <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
+                <Icon name="arrow-right" class="h-3 w-3 text-[#0F0E10]" />
               </span>
             </a>
             <a
               href={`mailto:${site.email}`}
-              class="font-mono text-xs text-[#434043] underline decoration-dashed underline-offset-4 hover:text-[#181618]"
+              class="font-mono text-xs text-[#A8A69F] underline decoration-dashed underline-offset-4 hover:text-[#F3F2EC]"
             >
               {site.email}
             </a>
@@ -66,7 +66,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <img
             src={site.avatar}
             alt={`${epk.hero.name} press portrait`}
-            class="h-full w-full object-cover"
+            class="h-full w-full object-cover object-[18%_center]"
           />
         </div>
       </div>
@@ -77,17 +77,17 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <article data-reveal class="sonar-tile flex flex-col justify-between p-6 sm:p-7">
             <div>
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] tracking-[0.16em] text-[#6F6C6E] uppercase">
+                <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
                   {fmt.code}
                 </span>
-                <span class="rounded-full border border-dashed border-[#181618]/40 px-2.5 py-0.5 font-mono text-[10px] text-[#181618]">
+                <span class="rounded-full border border-dashed border-[#E6E5DD]/35 px-2.5 py-0.5 font-mono text-[10px] text-[#E6E5DD]">
                   {fmt.length}
                 </span>
               </div>
-              <h2 class="type-condensed mt-3 text-3xl text-[#181618]">{fmt.title}</h2>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#434043]">{fmt.description}</p>
+              <h2 class="type-condensed mt-3 text-3xl text-[#F3F2EC]">{fmt.title}</h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#A8A69F]">{fmt.description}</p>
             </div>
-            <p class="mt-5 border-t border-dashed border-[#181618]/25 pt-4 font-mono text-[11px] text-[#434043]">
+            <p class="mt-5 border-t border-dashed border-[#E6E5DD]/20 pt-4 font-mono text-[11px] text-[#C9C7BF]">
               BEST FOR: {fmt.bestFor}
             </p>
           </article>
@@ -120,13 +120,13 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             >
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] tracking-[0.16em] text-[#6F6C6E] uppercase">
+                  <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
                     YOUTUBE PLAYLIST
                   </span>
-                  <Icon name="arrow-up-right" class="h-4 w-4 text-[#181618]" />
+                  <Icon name="arrow-up-right" class="h-4 w-4 text-[#F3F2EC]" />
                 </div>
-                <h2 class="type-condensed mt-2 text-3xl text-[#181618]">{pl.title}</h2>
-                <p class="mt-2 text-sm text-[#434043]">{pl.description}</p>
+                <h2 class="type-condensed mt-2 text-3xl text-[#F3F2EC]">{pl.title}</h2>
+                <p class="mt-2 text-sm text-[#A8A69F]">{pl.description}</p>
               </div>
             </a>
           ))}
@@ -136,15 +136,15 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <!-- Discography + Stage Rider -->
       <div class="grid gap-4 lg:grid-cols-12">
         <div data-reveal class="sonar-tile p-6 sm:p-9 lg:col-span-7">
-          <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-dashed border-[#181618]/30 pb-5">
-            <h2 class="type-condensed text-4xl text-[#181618] sm:text-5xl">DISCOGRAPHY</h2>
+          <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-dashed border-[#E6E5DD]/25 pb-5">
+            <h2 class="type-condensed text-4xl text-[#F3F2EC] sm:text-5xl">DISCOGRAPHY</h2>
             <div class="flex flex-wrap gap-2">
               {epk.streamingLinks.map((link) => (
                 <a
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="rounded-full border border-dashed border-[#181618]/40 px-3 py-1 font-mono text-[10px] text-[#181618] uppercase transition hover:bg-[#181618] hover:text-[#E6E5DD]"
+                  class="rounded-full border border-dashed border-[#E6E5DD]/35 px-3 py-1 font-mono text-[10px] text-[#E6E5DD] uppercase transition hover:bg-[#E6E5DD] hover:text-[#0F0E10]"
                 >
                   {link.label} ↗
                 </a>
@@ -159,34 +159,34 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             class="sonar-tile-solid mt-5 flex items-center justify-between px-5 py-4 transition hover:opacity-90"
           >
             <div>
-              <p class="font-mono text-[10px] tracking-[0.16em] text-[#E5A43B] uppercase">
+              <p class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">
                 FEATURED SINGLE
               </p>
-              <p class="type-condensed mt-1 text-2xl text-[#E6E5DD]">{epk.featuredSingle.title}</p>
+              <p class="type-condensed mt-1 text-2xl text-[#0F0E10]">{epk.featuredSingle.title}</p>
             </div>
-            <span class="font-mono text-xs text-[#E6E5DD]">{epk.featuredSingle.label} ↗</span>
+            <span class="font-mono text-xs text-[#0F0E10]">{epk.featuredSingle.label} ↗</span>
           </a>
 
-          <div class="mt-5 divide-y divide-dashed divide-[#181618]/25">
+          <div class="mt-5 divide-y divide-dashed divide-[#E6E5DD]/20">
             {epk.selectedCatalog.map((rel) => (
               <div class="flex items-baseline justify-between gap-4 py-3 text-sm">
-                <span class="font-medium text-[#181618]">{rel.title}</span>
-                <span class="shrink-0 font-mono text-xs text-[#6F6C6E]">
+                <span class="font-medium text-[#F3F2EC]">{rel.title}</span>
+                <span class="shrink-0 font-mono text-xs text-[#787670]">
                   {rel.format} · {rel.year}
                 </span>
               </div>
             ))}
           </div>
 
-          <p class="mt-4 font-mono text-[11px] leading-relaxed text-[#6F6C6E]">
+          <p class="mt-4 font-mono text-[11px] leading-relaxed text-[#787670]">
             Also on Bandcamp: {epk.bandcampExtras.join(' · ')}
           </p>
 
-          <div class="mt-7 border-t border-dashed border-[#181618]/30 pt-6">
-            <h3 class="type-condensed text-2xl text-[#181618]">
+          <div class="mt-7 border-t border-dashed border-[#E6E5DD]/25 pt-6">
+            <h3 class="type-condensed text-2xl text-[#F3F2EC]">
               PRODUCTION &amp; ENGINEERING CREDITS
             </h3>
-            <ul class="mt-3 space-y-2 text-sm text-[#434043]">
+            <ul class="mt-3 space-y-2 text-sm text-[#A8A69F]">
               {epk.productionCredits.map((credit) => (
                 <li>• {credit}</li>
               ))}
@@ -196,34 +196,34 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
 
         <div class="space-y-4 lg:col-span-5">
           <div data-reveal class="sonar-tile-solid p-6 sm:p-8">
-            <div class="flex items-center justify-between border-b border-dashed border-[#E6E5DD]/25 pb-4">
-              <span class="font-mono text-[10px] tracking-[0.18em] text-[#E5A43B] uppercase">
+            <div class="flex items-center justify-between border-b border-dashed border-[#0F0E10]/25 pb-4">
+              <span class="font-mono text-[10px] tracking-[0.18em] text-[#0F0E10] uppercase">
                 STAGE RIDER SUMMARY
               </span>
-              <span class="font-mono text-[10px] text-[#E6E5DD]/65">LAPTOP-FREE</span>
+              <span class="font-mono text-[10px] text-[#434043]">LAPTOP-FREE</span>
             </div>
-            <dl class="mt-3 divide-y divide-dashed divide-[#E6E5DD]/20 text-sm">
+            <dl class="mt-3 divide-y divide-dashed divide-[#0F0E10]/20 text-sm">
               {epk.techRider.specs.map((spec) => (
                 <div class="grid grid-cols-12 gap-2 py-3">
-                  <dt class="col-span-5 font-mono text-[10px] text-[#E6E5DD]/65 uppercase">
+                  <dt class="col-span-5 font-mono text-[10px] text-[#434043] uppercase">
                     {spec.label}
                   </dt>
-                  <dd class="col-span-7 text-right text-xs font-medium text-[#E6E5DD]">
+                  <dd class="col-span-7 text-right text-xs font-medium text-[#0F0E10]">
                     {spec.value}
                   </dd>
                 </div>
               ))}
             </dl>
-            <p class="mt-4 border-t border-dashed border-[#E6E5DD]/20 pt-4 text-xs leading-relaxed text-[#E6E5DD]/75">
+            <p class="mt-4 border-t border-dashed border-[#0F0E10]/20 pt-4 text-xs leading-relaxed text-[#434043]">
               {epk.techRider.note}
             </p>
           </div>
 
           <div data-reveal class="sonar-tile p-6">
-            <p class="font-mono text-[10px] tracking-[0.18em] text-[#6F6C6E] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.18em] text-[#787670] uppercase">
               ARTIST BACKGROUND
             </p>
-            <div class="mt-3 space-y-3 text-sm leading-relaxed text-[#434043]">
+            <div class="mt-3 space-y-3 text-sm leading-relaxed text-[#A8A69F]">
               {epk.background.map((p) => (
                 <p>{p}</p>
               ))}

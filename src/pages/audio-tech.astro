@@ -27,67 +27,67 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
     description: c.description,
   }))}
 >
-  <section class="bg-[#E6E5DD] px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8">
-    <div class="mx-auto max-w-[1440px] space-y-6" data-reveal-group>
+  <section class="bg-[#0F0E10] px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8">
+    <div class="mx-auto max-w-[1440px] space-y-6">
       <!-- Hero Tile -->
       <div data-reveal class="sonar-tile p-7 sm:p-12">
-        <p class="font-mono text-[10px] tracking-[0.22em] text-[#6F6C6E] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.22em] text-[#787670] uppercase">
           {tech.hero.eyebrow}
         </p>
-        <h1 class="mt-4 text-[#181618]">
+        <h1 class="mt-4 text-[#F3F2EC]">
           <span class="type-condensed text-5xl sm:text-7xl lg:text-8xl">AUDIO SOFTWARE</span>
           <span class="type-serif-accent mx-2 text-4xl sm:text-6xl">&amp;</span>
           <span class="type-condensed text-5xl sm:text-7xl lg:text-8xl">PRODUCT UX</span>
         </h1>
-        <p class="mt-4 max-w-2xl text-lg font-medium text-[#181618] sm:text-xl">
+        <p class="mt-4 max-w-2xl text-lg font-medium text-[#F3F2EC] sm:text-xl">
           {tech.hero.subtitle}
         </p>
-        <div class="mt-5 space-y-3 text-sm leading-relaxed text-[#434043] sm:text-base max-w-3xl">
+        <div class="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-[#A8A69F] sm:text-base">
           {tech.hero.paragraphs.map((p) => (
             <p>{p}</p>
           ))}
         </div>
 
         <div class="mt-8 flex flex-wrap items-center gap-6">
-          <a href="#synclavier" class="sonar-cta text-[#181618]">
+          <a href="#synclavier" class="sonar-cta text-[#F3F2EC]">
             <span class="sonar-cta-text">Synclavier Regen Case Study</span>
             <span class="sonar-cta-circle" aria-hidden="true">
-              <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
+              <Icon name="arrow-right" class="h-3 w-3 text-[#0F0E10]" />
             </span>
           </a>
           <a
             href="/?inquiry=audio-tech#brief"
-            class="font-mono text-xs tracking-[0.12em] text-[#434043] uppercase underline decoration-dashed underline-offset-4 hover:text-[#181618]"
+            class="font-mono text-xs tracking-[0.12em] text-[#A8A69F] uppercase underline decoration-dashed underline-offset-4 hover:text-[#F3F2EC]"
           >
             Start a Product Conversation →
           </a>
         </div>
       </div>
 
-      <!-- Featured Solid-Ink Synclavier Regen Case Study -->
+      <!-- Featured Inverted Bone-Paper Synclavier Regen Case Study -->
       <article id="synclavier" data-reveal class="sonar-tile-solid scroll-mt-24 p-7 sm:p-12">
-        <div class="flex flex-col justify-between gap-4 border-b border-dashed border-[#E6E5DD]/25 pb-6 md:flex-row md:items-end">
+        <div class="flex flex-col justify-between gap-4 border-b border-dashed border-[#0F0E10]/30 pb-6 md:flex-row md:items-end">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.2em] text-[#E5A43B] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.2em] text-[#434043] uppercase">
               {cs.eyebrow}
             </p>
-            <h2 class="type-condensed mt-2 text-4xl text-[#E6E5DD] sm:text-6xl">
+            <h2 class="type-condensed mt-2 text-4xl text-[#0F0E10] sm:text-6xl">
               {cs.title}
             </h2>
-            <p class="mt-2 text-sm text-[#E6E5DD]/80 sm:text-base">{cs.subtitle}</p>
+            <p class="mt-2 text-sm text-[#434043] sm:text-base">{cs.subtitle}</p>
           </div>
           <a
             href={cs.officialProductUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-dashed border-[#E6E5DD]/45 px-4 py-2 font-mono text-[11px] tracking-wider text-[#E6E5DD] uppercase transition hover:bg-[#E6E5DD] hover:text-[#181618]"
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-dashed border-[#0F0E10]/45 px-4 py-2 font-mono text-[11px] tracking-wider text-[#0F0E10] uppercase transition hover:bg-[#0F0E10] hover:text-[#E6E5DD]"
           >
             <span>Official Synclavier Regen</span>
             <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
           </a>
         </div>
 
-        <div class="mt-6 grid gap-4 text-sm leading-relaxed text-[#E6E5DD]/85 sm:text-base lg:grid-cols-2">
+        <div class="mt-6 grid gap-4 text-sm leading-relaxed text-[#181618] sm:text-base lg:grid-cols-2">
           {cs.overview.map((p) => (
             <p>{p}</p>
           ))}
@@ -95,40 +95,40 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
 
         <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {cs.scopes.map((scope) => (
-            <div class="rounded-[12px] border border-dashed border-[#E6E5DD]/25 p-5">
-              <span class="font-mono text-[10px] tracking-[0.16em] text-[#E5A43B] uppercase">
+            <div class="rounded-[12px] border border-dashed border-[#0F0E10]/30 p-5">
+              <span class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">
                 SCOPE {scope.code}
               </span>
-              <h3 class="type-condensed mt-2 text-2xl text-[#E6E5DD]">{scope.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#E6E5DD]/75">{scope.description}</p>
+              <h3 class="type-condensed mt-2 text-2xl text-[#0F0E10]">{scope.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#434043]">{scope.description}</p>
             </div>
           ))}
         </div>
 
-        <div class="mt-8 grid gap-6 border-t border-dashed border-[#E6E5DD]/25 pt-8 lg:grid-cols-2">
+        <div class="mt-8 grid gap-6 border-t border-dashed border-[#0F0E10]/30 pt-8 lg:grid-cols-2">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.18em] text-[#E5A43B] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.18em] text-[#434043] uppercase">
               OPERATING ACROSS LAYERS
             </p>
-            <ul class="mt-3 space-y-1.5 text-sm text-[#E6E5DD]/85">
+            <ul class="mt-3 space-y-1.5 text-sm text-[#181618]">
               {cs.workingApproachBullets.map((b) => (
                 <li>• {b}</li>
               ))}
             </ul>
-            <p class="mt-4 text-sm leading-relaxed text-[#E6E5DD]/70">
+            <p class="mt-4 text-sm leading-relaxed text-[#434043]">
               {cs.workingApproachClosing}
             </p>
           </div>
           <div>
-            <p class="font-mono text-[10px] tracking-[0.18em] text-[#E5A43B] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.18em] text-[#434043] uppercase">
               WHAT THIS DEMONSTRATES
             </p>
-            <ul class="mt-3 space-y-1.5 text-sm text-[#E6E5DD]/85">
+            <ul class="mt-3 space-y-1.5 text-sm text-[#181618]">
               {cs.demonstrates.map((d) => (
                 <li>• {d}</li>
               ))}
             </ul>
-            <p class="mt-4 rounded-[10px] border border-dashed border-[#E6E5DD]/20 p-3.5 font-mono text-[11px] leading-relaxed text-[#E6E5DD]/65">
+            <p class="mt-4 rounded-[10px] border border-dashed border-[#0F0E10]/25 p-3.5 font-mono text-[11px] leading-relaxed text-[#434043]">
               {cs.engagementNote}
             </p>
           </div>
@@ -139,11 +139,11 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {tech.contributions.map((item) => (
           <article data-reveal class="sonar-tile p-6 sm:p-7">
-            <span class="font-mono text-[10px] tracking-[0.16em] text-[#6F6C6E] uppercase">
+            <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
               {item.code}
             </span>
-            <h2 class="type-condensed mt-2.5 text-3xl text-[#181618]">{item.title}</h2>
-            <p class="mt-3 text-sm leading-relaxed text-[#434043]">{item.description}</p>
+            <h2 class="type-condensed mt-2.5 text-3xl text-[#F3F2EC]">{item.title}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#A8A69F]">{item.description}</p>
           </article>
         ))}
       </div>
@@ -151,32 +151,32 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <!-- Product Judgment + Engagement Windows -->
       <div class="grid gap-4 lg:grid-cols-12">
         <div data-reveal class="sonar-tile p-6 sm:p-8 lg:col-span-6">
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
             PRODUCT JUDGMENT
           </p>
-          <h2 class="type-condensed mt-2 text-4xl text-[#181618]">WHAT YOU ARE HIRING FOR</h2>
-          <div class="mt-4 space-y-3 text-sm leading-relaxed text-[#434043] sm:text-base">
+          <h2 class="type-condensed mt-2 text-4xl text-[#F3F2EC]">WHAT YOU ARE HIRING FOR</h2>
+          <div class="mt-4 space-y-3 text-sm leading-relaxed text-[#C9C7BF] sm:text-base">
             {tech.whatYouHireFor.map((line) => (
               <p>{line}</p>
             ))}
           </div>
 
-          <div class="mt-6 grid gap-4 border-t border-dashed border-[#181618]/30 pt-6 sm:grid-cols-2">
+          <div class="mt-6 grid gap-4 border-t border-dashed border-[#E6E5DD]/25 pt-6 sm:grid-cols-2">
             <div>
-              <p class="font-mono text-[10px] tracking-[0.16em] text-[#181618] uppercase">
+              <p class="font-mono text-[10px] tracking-[0.16em] text-[#F3F2EC] uppercase">
                 Strong Fit Teams
               </p>
-              <ul class="mt-2 space-y-1 text-xs text-[#434043]">
+              <ul class="mt-2 space-y-1 text-xs text-[#A8A69F]">
                 {tech.bestFitTeams.map((t) => (
                   <li>• {t}</li>
                 ))}
               </ul>
             </div>
             <div>
-              <p class="font-mono text-[10px] tracking-[0.16em] text-[#181618] uppercase">
+              <p class="font-mono text-[10px] tracking-[0.16em] text-[#F3F2EC] uppercase">
                 Product Categories
               </p>
-              <ul class="mt-2 space-y-1 text-xs text-[#434043]">
+              <ul class="mt-2 space-y-1 text-xs text-[#A8A69F]">
                 {tech.bestFitProducts.map((p) => (
                   <li>• {p}</li>
                 ))}
@@ -189,21 +189,21 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <div class="grid gap-4 sm:grid-cols-2">
             {tech.stages.map((s) => (
               <article data-reveal class="sonar-tile p-5">
-                <h3 class="type-condensed text-2xl text-[#181618]">{s.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#434043]">{s.description}</p>
+                <h3 class="type-condensed text-2xl text-[#F3F2EC]">{s.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A8A69F]">{s.description}</p>
               </article>
             ))}
           </div>
           <div data-reveal class="sonar-tile p-6">
-            <p class="font-mono text-[10px] tracking-[0.18em] text-[#6F6C6E] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.18em] text-[#787670] uppercase">
               WORKING APPROACH
             </p>
-            <p class="mt-2 text-sm leading-relaxed text-[#181618]">{tech.workingApproach}</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#E6E5DD]">{tech.workingApproach}</p>
             <div class="mt-6">
-              <a href="/?inquiry=audio-tech#brief" class="sonar-cta text-[#181618]">
+              <a href="/?inquiry=audio-tech#brief" class="sonar-cta text-[#F3F2EC]">
                 <span class="sonar-cta-text">Consulting &amp; Contract Inquiries</span>
                 <span class="sonar-cta-circle" aria-hidden="true">
-                  <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
+                  <Icon name="arrow-right" class="h-3 w-3 text-[#0F0E10]" />
                 </span>
               </a>
             </div>

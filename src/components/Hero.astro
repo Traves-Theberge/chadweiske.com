@@ -23,7 +23,7 @@ const {
 
 <section
   id="hero-stage"
-  class="relative min-h-[100svh] w-full overflow-hidden bg-[#121113] text-[#F3F2EC]"
+  class="relative min-h-[100svh] w-full overflow-hidden bg-[#0F0E10] text-[#F3F2EC]"
 >
   <!-- Full-bleed cinema editorial still -->
   <div class="absolute inset-0">
@@ -42,10 +42,10 @@ const {
       loading="lazy"
     />
 
-    <!-- Subtle top scrim + Sonar warm bone-paper dissolve at bottom edge -->
+    <!-- Subtle top scrim + seamless dissolve into obsidian #0F0E10 at bottom edge -->
     <div
       class="pointer-events-none absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(16,15,17,0.52) 0%, rgba(16,15,17,0.16) 36%, rgba(16,15,17,0.45) 56%, rgba(230,229,221,0.82) 78%, #E6E5DD 96%);"
+      style="background: linear-gradient(180deg, rgba(15,14,16,0.58) 0%, rgba(15,14,16,0.2) 38%, rgba(15,14,16,0.68) 72%, rgba(15,14,16,0.95) 92%, #0F0E10 100%);"
       aria-hidden="true"
     ></div>
   </div>
@@ -53,11 +53,11 @@ const {
   <!-- Centered Monumental Headline + Film-Credit Bottom Bar -->
   <div class="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-12 sm:px-8 sm:pb-14">
     <div class="mb-12 text-center sm:mb-16">
-      <p class="font-mono text-[10px] tracking-[0.26em] text-[#F3F2EC]/85 uppercase sm:text-xs">
+      <p class="font-mono text-[10px] tracking-[0.26em] text-[#E6E5DD]/85 uppercase sm:text-xs">
         {brandName} · AUDIO TECHNOLOGY · LIVE PRODUCTION · APPLIED AUTOMATION
       </p>
 
-      <h1 class="mx-auto mt-4 max-w-5xl text-[#F3F2EC] drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+      <h1 class="mx-auto mt-4 max-w-5xl text-[#F3F2EC] drop-shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
         <span class="block">
           <span class="type-condensed text-6xl sm:text-8xl lg:text-[7.75rem]">
             LIVE SOUND
@@ -72,27 +72,27 @@ const {
       </h1>
     </div>
 
-    <!-- Bottom 3-Column Credit Strip -->
-    <div class="grid items-end gap-6 pt-4 text-[#181618] md:grid-cols-12">
+    <!-- Bottom 3-Column Credit Strip (Crisp Bone Ink on Obsidian) -->
+    <div class="grid items-end gap-6 pt-4 text-[#E6E5DD] md:grid-cols-12">
       <div class="md:col-span-3">
-        <p class="type-condensed text-xl leading-none tracking-tight text-[#181618] sm:text-2xl">
+        <p class="type-condensed text-xl leading-none tracking-tight text-[#F3F2EC] sm:text-2xl">
           {brandName}
         </p>
-        <p class="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
+        <p class="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase">
           {locationNote}
         </p>
       </div>
 
-      <p class="text-center font-mono text-[10px] leading-relaxed tracking-[0.08em] text-[#181618]/85 uppercase sm:text-[11px] md:col-span-6">
+      <p class="text-center font-mono text-[10px] leading-relaxed tracking-[0.08em] text-[#E6E5DD]/85 uppercase sm:text-[11px] md:col-span-6">
         {promise} Production management, show advancing, live audio engineering, and technical coordination for concerts, touring artists, venues, and complex live programs.
       </p>
 
       <div class="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
-        <div class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#434043]">
+        <div class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#A8A69F]">
           <button
             type="button"
             data-hero-frame="0"
-            class="rounded-full border border-dashed border-[#181618]/55 px-2 py-0.5 text-[#181618] transition hover:bg-[#181618] hover:text-[#E6E5DD]"
+            class="rounded-full border border-dashed border-[#E6E5DD]/60 px-2 py-0.5 text-[#F3F2EC] transition hover:bg-[#E6E5DD] hover:text-[#0F0E10]"
             aria-label="Show FOH Console frame"
           >
             01
@@ -100,17 +100,17 @@ const {
           <button
             type="button"
             data-hero-frame="1"
-            class="rounded-full border border-dashed border-[#181618]/25 px-2 py-0.5 text-[#434043] transition hover:border-[#181618]/60 hover:text-[#181618]"
+            class="rounded-full border border-dashed border-[#E6E5DD]/25 px-2 py-0.5 text-[#A8A69F] transition hover:border-[#E6E5DD]/65 hover:text-[#F3F2EC]"
             aria-label="Show Concert Hall Rig frame"
           >
             02
           </button>
         </div>
 
-        <a href="#brief" class="sonar-cta text-[#181618]">
+        <a href="#brief" class="sonar-cta text-[#F3F2EC]">
           <span class="sonar-cta-text">Inquire Now</span>
           <span class="sonar-cta-circle" aria-hidden="true">
-            <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
+            <Icon name="arrow-right" class="h-3 w-3 text-[#0F0E10]" />
           </span>
         </a>
       </div>
@@ -135,10 +135,10 @@ const {
       img0.style.opacity = idx === 0 ? '1' : '0';
       img1.style.opacity = idx === 1 ? '1' : '0';
       btns.forEach((b, i) => {
-        b.classList.toggle('border-[#181618]/55', i === idx);
-        b.classList.toggle('text-[#181618]', i === idx);
-        b.classList.toggle('border-[#181618]/25', i !== idx);
-        b.classList.toggle('text-[#434043]', i !== idx);
+        b.classList.toggle('border-[#E6E5DD]/60', i === idx);
+        b.classList.toggle('text-[#F3F2EC]', i === idx);
+        b.classList.toggle('border-[#E6E5DD]/25', i !== idx);
+        b.classList.toggle('text-[#A8A69F]', i !== idx);
       });
     };
 
@@ -154,5 +154,4 @@ const {
   }
 
   initHeroFrames();
-  document.addEventListener('astro:after-swap', initHeroFrames);
 </script>

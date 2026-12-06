@@ -24,9 +24,9 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-[#E6E5DD] px-4 py-6 sm:px-6 lg:px-8">
+<section class="bg-[#0F0E10] px-4 py-6 sm:px-6 lg:px-8">
   <div class="mx-auto max-w-[1440px] space-y-4">
-    <!-- ROW 1: 4-Column Sonar Editorial Bento Grid (each tile goes to its own exact destination) -->
+    <!-- ROW 1: 4-Column Sonar Editorial Bento Grid (Inverted Obsidian + Bone) -->
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <!-- Tile 1 -> Opens & scrolls directly to CH 03 Live Audio Engineering -->
       <a
@@ -41,7 +41,7 @@ const {
           class="absolute inset-0 h-full w-full object-cover opacity-85"
         />
         <div
-          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121113]/90 via-[#121113]/20 to-transparent"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080A]/92 via-[#09080A]/22 to-transparent"
           aria-hidden="true"
         ></div>
         <div class="relative z-10">
@@ -52,31 +52,31 @@ const {
         </div>
       </a>
 
-      <!-- Tile 2 -> Scrolls directly to full 02 / Capabilities section -->
+      <!-- Tile 2 -> Dashed Monumental Index Tile -->
       <a
         href="#services"
         data-reveal
-        class="sonar-tile group flex aspect-[4/3] flex-col justify-between p-5 text-[#181618]"
+        class="sonar-tile group flex aspect-[4/3] flex-col justify-between p-5 text-[#E6E5DD]"
       >
         <div class="flex items-start justify-between">
-          <p class="type-condensed text-2xl leading-none">
-            PRODUCTION <span class="align-top font-mono text-[11px] font-normal">(05)</span>
+          <p class="type-condensed text-2xl leading-none text-[#F3F2EC]">
+            PRODUCTION <span class="align-top font-mono text-[11px] font-normal text-[#A8A69F]">(05)</span>
           </p>
-          <span class="font-mono text-[10px] tracking-[0.14em] text-[#6F6C6E] uppercase">
+          <span class="font-mono text-[10px] tracking-[0.14em] text-[#787670] uppercase">
             DFW + TRAVEL
           </span>
         </div>
         <div class="flex items-end justify-between">
-          <span class="font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase transition group-hover:translate-x-1">
+          <span class="font-mono text-[10px] tracking-[0.14em] text-[#A8A69F] uppercase transition group-hover:translate-x-1 group-hover:text-[#F3F2EC]">
             View Capabilities →
           </span>
-          <span class="type-condensed text-[7.5rem] leading-[0.76] tracking-tight sm:text-[8.5rem]">
+          <span class="type-condensed text-[7.5rem] leading-[0.76] tracking-tight text-[#F3F2EC] sm:text-[8.5rem]">
             01
           </span>
         </div>
       </a>
 
-      <!-- Tile 3 -> Scrolls directly to 04 / Selected Background (Legacy Hall) -->
+      <!-- Tile 3 -> Legacy Hall Track Record -->
       <a
         href="#background"
         data-reveal
@@ -89,7 +89,7 @@ const {
           class="absolute inset-0 h-full w-full object-cover opacity-85"
         />
         <div
-          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121113]/90 via-[#121113]/20 to-transparent"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080A]/92 via-[#09080A]/22 to-transparent"
           aria-hidden="true"
         ></div>
         <div class="relative z-10">
@@ -100,7 +100,7 @@ const {
         </div>
       </a>
 
-      <!-- Tile 4 -> Direct split links to /studio and /audio-tech#synclavier -->
+      <!-- Tile 4 -> Inverted Bone Solid Card (Studio + Synclavier) -->
       <div
         data-reveal
         class="sonar-tile-solid flex aspect-[4/3] flex-col justify-between p-5"
@@ -108,23 +108,23 @@ const {
         <div class="flex items-start justify-between">
           <a
             href="/studio"
-            class="font-mono text-[10px] tracking-[0.16em] text-[#E5A43B] uppercase transition hover:underline"
+            class="font-mono text-[10px] tracking-[0.16em] text-[#0F0E10] uppercase transition hover:underline"
           >
             STUDIO PAGE ↗
           </a>
           <a
             href="/audio-tech#synclavier"
-            class="font-mono text-[10px] tracking-[0.12em] text-[#E6E5DD]/75 uppercase transition hover:text-[#E5A43B]"
+            class="font-mono text-[10px] tracking-[0.12em] text-[#434043] uppercase transition hover:text-[#0F0E10] hover:underline"
           >
             SYNCLAVIER ↗
           </a>
         </div>
         <div>
           <a href="/studio" class="group block">
-            <p class="type-condensed text-3xl leading-none text-[#E6E5DD] transition group-hover:text-[#E5A43B]">
+            <p class="type-condensed text-3xl leading-none text-[#0F0E10] transition group-hover:opacity-75">
               STUDIO + MIXING
             </p>
-            <p class="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#E6E5DD]/75 uppercase">
+            <p class="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#434043] uppercase">
               ELEKTRON · REAPER · GEAR LIST →
             </p>
           </a>
@@ -138,12 +138,12 @@ const {
         data-reveal
         class="sonar-tile flex flex-col justify-between p-8 text-center sm:p-12 lg:col-span-7"
       >
-        <p class="font-mono text-[11px] tracking-[0.22em] text-[#434043] uppercase">
+        <p class="font-mono text-[11px] tracking-[0.22em] text-[#A8A69F] uppercase">
           THE CRAFT
         </p>
 
         <div class="my-8 sm:my-10">
-          <h2 class="text-[#181618]">
+          <h2 class="text-[#F3F2EC]">
             <span class="block">
               <span class="type-serif-accent mr-2 text-4xl sm:text-5xl lg:text-6xl">the</span>
               <span class="type-condensed text-5xl sm:text-7xl lg:text-[5.5rem]">CRAFT</span>
@@ -157,8 +157,8 @@ const {
           </h2>
         </div>
 
-        <div class="mx-auto max-w-xl space-y-3 text-sm leading-relaxed text-[#434043] sm:text-base">
-          <p class="font-medium text-[#181618]">{leadStatement}</p>
+        <div class="mx-auto max-w-xl space-y-3 text-sm leading-relaxed text-[#A8A69F] sm:text-base">
+          <p class="font-medium text-[#F3F2EC]">{leadStatement}</p>
           {paragraphs.map((p) => (
             <p>{p}</p>
           ))}
@@ -181,23 +181,23 @@ const {
         data-reveal
         class="sonar-tile flex flex-col items-center justify-between p-6 text-center sm:p-7 lg:col-span-2"
       >
-        <p class="font-mono text-[10px] tracking-[0.18em] text-[#434043] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.18em] text-[#A8A69F] uppercase">
           PRODUCTION MANAGER
         </p>
 
         <div class="my-6">
-          <h3 class="type-condensed text-4xl leading-[0.88] text-[#181618] sm:text-5xl">
+          <h3 class="type-condensed text-4xl leading-[0.88] text-[#F3F2EC] sm:text-5xl">
             CHAD<br />WEISKE
           </h3>
-          <p class="mt-4 text-xs leading-relaxed text-[#434043]">
+          <p class="mt-4 text-xs leading-relaxed text-[#A8A69F]">
             {workingStyleLead} {workingStyleBody}
           </p>
         </div>
 
-        <a href="/epk" class="sonar-cta text-[#181618]">
+        <a href="/epk" class="sonar-cta text-[#F3F2EC]">
           <span class="sonar-cta-text">Explore EPK</span>
           <span class="sonar-cta-circle" aria-hidden="true">
-            <Icon name="arrow-right" class="h-3 w-3 text-[#E6E5DD]" />
+            <Icon name="arrow-right" class="h-3 w-3 text-[#0F0E10]" />
           </span>
         </a>
       </aside>

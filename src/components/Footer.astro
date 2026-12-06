@@ -26,31 +26,31 @@ const { brandName, location, email, contactHubUrl, nav, socials } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-[#E6E5DD] px-4 pt-8 pb-8 text-[#181618] sm:px-6 lg:px-8">
+<footer class="bg-[#0F0E10] px-4 pt-8 pb-8 text-[#E6E5DD] sm:px-6 lg:px-8">
   <div class="mx-auto max-w-[1440px]">
-    <!-- Monumental Dashed Spec-Sheet Banner (Exact sonar_footer.png signature!) -->
+    <!-- Monumental Dashed Spec-Sheet Banner (Inverted) -->
     <div class="sonar-tile px-5 py-12 text-center sm:px-10 sm:py-16">
-      <p class="font-mono text-[10px] tracking-[0.26em] text-[#434043] uppercase">
+      <p class="font-mono text-[10px] tracking-[0.26em] text-[#A8A69F] uppercase">
         LIVE SOUND · AUDIO TECHNOLOGY · APPLIED AUTOMATION
       </p>
 
-      <div class="mt-6 space-y-2 sm:space-y-3">
+      <div class="mt-6 space-y-2 text-[#F3F2EC] sm:space-y-3">
         <p class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-          <span class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">PRACTICE</span>
+          <span class="font-mono text-[10px] tracking-[0.16em] text-[#A8A69F] uppercase">PRACTICE</span>
           <span class="type-condensed text-4xl sm:text-6xl lg:text-7xl">{brandName}</span>
-          <span class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">BASE</span>
+          <span class="font-mono text-[10px] tracking-[0.16em] text-[#A8A69F] uppercase">BASE</span>
           <span class="type-condensed text-4xl sm:text-6xl lg:text-7xl">DALLAS–FORT WORTH</span>
         </p>
 
         <p class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-          <span class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">DISCIPLINES</span>
+          <span class="font-mono text-[10px] tracking-[0.16em] text-[#A8A69F] uppercase">DISCIPLINES</span>
           <span class="type-condensed text-4xl sm:text-6xl lg:text-7xl">CONCERTS, TOURING, STUDIO</span>
-          <span class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">REACH</span>
+          <span class="font-mono text-[10px] tracking-[0.16em] text-[#A8A69F] uppercase">REACH</span>
           <span class="type-condensed text-4xl sm:text-6xl lg:text-7xl">LOCAL &amp; TRAVEL</span>
         </p>
 
         <p class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-          <span class="font-mono text-[10px] tracking-[0.16em] text-[#434043] uppercase">SERVICES</span>
+          <span class="font-mono text-[10px] tracking-[0.16em] text-[#A8A69F] uppercase">SERVICES</span>
           <span class="type-condensed text-4xl sm:text-6xl lg:text-7xl">
             PRODUCTION MANAGEMENT &amp; LIVE AUDIO
           </span>
@@ -58,33 +58,31 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <!-- 3-Column Sonar Footer Directory -->
+    <!-- 3-Column Footer Directory -->
     <div class="mt-14 grid gap-10 md:grid-cols-12">
-      <!-- Left: Stacked Capabilities -->
       <div class="md:col-span-4">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
           SERVICES
         </p>
-        <ul class="mt-4 space-y-1 font-sans text-2xl leading-tight font-medium tracking-tight text-[#181618] sm:text-3xl">
-          <li><a href="/#service-production-management" class="transition hover:opacity-60">Production Management</a></li>
-          <li><a href="/#service-show-advancing" class="transition hover:opacity-60">Show Advancing</a></li>
-          <li><a href="/#service-live-audio-engineering" class="transition hover:opacity-60">Live Audio Engineering</a></li>
-          <li><a href="/studio" class="transition hover:opacity-60">Studio + Mixing</a></li>
-          <li><a href="/audio-tech" class="transition hover:opacity-60">Audio Software UX</a></li>
+        <ul class="mt-4 space-y-1 font-sans text-2xl leading-tight font-medium tracking-tight text-[#F3F2EC] sm:text-3xl">
+          <li><a href="/#service-production-management" class="transition hover:opacity-65">Production Management</a></li>
+          <li><a href="/#service-show-advancing" class="transition hover:opacity-65">Show Advancing</a></li>
+          <li><a href="/#service-live-audio-engineering" class="transition hover:opacity-65">Live Audio Engineering</a></li>
+          <li><a href="/studio" class="transition hover:opacity-65">Studio + Mixing</a></li>
+          <li><a href="/audio-tech" class="transition hover:opacity-65">Audio Software UX</a></li>
         </ul>
       </div>
 
-      <!-- Center: Direct Contact Line -->
       <div class="md:col-span-4">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
           DIRECT CONTACT
         </p>
         <a
           href={`mailto:${email}`}
-          class="group mt-6 flex items-center justify-between border-b border-dashed border-[#181618]/55 pb-3 text-base text-[#181618] transition hover:border-[#181618]"
+          class="group mt-6 flex items-center justify-between border-b border-dashed border-[#E6E5DD]/45 pb-3 text-base text-[#F3F2EC] transition hover:border-[#F3F2EC]"
         >
           <span>{email}</span>
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#181618] text-[#E6E5DD] transition group-hover:scale-105">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E6E5DD] text-[#0F0E10] transition group-hover:scale-105">
             <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
           </span>
         </a>
@@ -92,7 +90,7 @@ const year = new Date().getFullYear();
           href={contactHubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="group mt-4 flex items-center justify-between border-b border-dashed border-[#181618]/35 pb-3 font-mono text-xs text-[#434043] transition hover:border-[#181618] hover:text-[#181618]"
+          class="group mt-4 flex items-center justify-between border-b border-dashed border-[#E6E5DD]/25 pb-3 font-mono text-xs text-[#A8A69F] transition hover:border-[#E6E5DD] hover:text-[#F3F2EC]"
         >
           <span>LINKTREE BOOKING HUB (tr.ee)</span>
           <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
@@ -104,7 +102,7 @@ const year = new Date().getFullYear();
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full border border-dashed border-[#181618]/35 px-3 py-1 font-mono text-[10px] tracking-wider text-[#181618] uppercase transition hover:bg-[#181618] hover:text-[#E6E5DD]"
+              class="rounded-full border border-dashed border-[#E6E5DD]/35 px-3 py-1 font-mono text-[10px] tracking-wider text-[#E6E5DD] uppercase transition hover:bg-[#E6E5DD] hover:text-[#0F0E10]"
             >
               {s.label} ↗
             </a>
@@ -112,62 +110,60 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <!-- Right: Dashed Sitemap Stack (Exact Sonar Footer right column!) -->
       <div class="md:col-span-4">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[#6F6C6E] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
           SITEMAP
         </p>
-        <ul class="mt-4 divide-y divide-dashed divide-[#181618]/35 border-b border-dashed border-[#181618]/35 text-sm">
+        <ul class="mt-4 divide-y divide-dashed divide-[#E6E5DD]/25 border-b border-dashed border-[#E6E5DD]/25 text-sm">
           {nav.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="flex items-center justify-between py-2.5 text-[#181618] transition hover:pl-2"
+                class="flex items-center justify-between py-2.5 text-[#E6E5DD] transition hover:pl-2 hover:text-[#F3F2EC]"
               >
                 <span>{item.label}</span>
-                <span class="font-mono text-[10px] text-[#6F6C6E]">→</span>
+                <span class="font-mono text-[10px] text-[#787670]">→</span>
               </a>
             </li>
           ))}
           <li>
             <a
               href="/#brief"
-              class="flex items-center justify-between py-2.5 text-[#181618] transition hover:pl-2"
+              class="flex items-center justify-between py-2.5 text-[#E6E5DD] transition hover:pl-2 hover:text-[#F3F2EC]"
             >
               <span>Inquiry Brief</span>
-              <span class="font-mono text-[10px] text-[#6F6C6E]">→</span>
+              <span class="font-mono text-[10px] text-[#787670]">→</span>
             </a>
           </li>
         </ul>
       </div>
     </div>
 
-    <!-- Bottom Colophon + Geometric Acoustic Signal Rule -->
-    <div class="mt-14 border-t border-dashed border-[#181618]/35 pt-6">
+    <!-- Bottom Colophon + Stepped Graphic Bar -->
+    <div class="mt-14 border-t border-dashed border-[#E6E5DD]/25 pt-6">
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p class="type-condensed text-3xl tracking-tight text-[#181618]">{brandName}</p>
-          <p class="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-[#6F6C6E] uppercase">
+          <p class="type-condensed text-3xl tracking-tight text-[#F3F2EC]">{brandName}</p>
+          <p class="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-[#787670] uppercase">
             © {year} · {location} · LOCAL, REMOTE &amp; TRAVEL
           </p>
         </div>
 
         <a
           href="#top"
-          class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#181618] uppercase transition hover:opacity-65"
+          class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#E6E5DD] uppercase transition hover:opacity-70"
         >
           <span>Back to Top</span>
           <Icon name="arrow-up" class="h-3.5 w-3.5" />
         </a>
       </div>
 
-      <!-- Signature Stepped Graphic Bar (Sonar Footer bottom motif) -->
       <div class="mt-6 flex items-end gap-1" aria-hidden="true">
-        <span class="h-1.5 w-16 bg-[#181618]"></span>
-        <span class="h-3 w-24 bg-[#181618]"></span>
-        <span class="h-1 flex-1 bg-[#181618]"></span>
-        <span class="h-2.5 w-32 bg-[#181618]"></span>
-        <span class="h-1 w-20 bg-[#181618]"></span>
+        <span class="h-1.5 w-16 bg-[#E6E5DD]"></span>
+        <span class="h-3 w-24 bg-[#E6E5DD]"></span>
+        <span class="h-1 flex-1 bg-[#E6E5DD]"></span>
+        <span class="h-2.5 w-32 bg-[#E6E5DD]"></span>
+        <span class="h-1 w-20 bg-[#E6E5DD]"></span>
       </div>
     </div>
   </div>

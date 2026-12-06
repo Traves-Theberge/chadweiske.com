@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
+  --color-obsidian: #0f0e10;
+  --color-obsidian-soft: #171619;
+  --color-obsidian-deep: #09080a;
   --color-bone: #e6e5dd;
-  --color-bone-soft: #eeede7;
-  --color-bone-deep: #dad8ce;
-  --color-ink: #181618;
-  --color-ink-soft: #434043;
-  --color-ink-muted: #6f6c6e;
-  --color-obsidian: #0d0d0f;
+  --color-bone-bright: #f3f2ec;
+  --color-stone-soft: #a8a69f;
+  --color-stone-muted: #787670;
   --color-amber-stage: #e5a43b;
   --color-signal: #22995b;
 
@@ -20,11 +20,11 @@
 
 @layer base {
   html {
-    background-color: var(--color-bone);
-    color: var(--color-ink);
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
     font-family: var(--font-sans);
     scroll-behavior: auto;
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -44,31 +44,31 @@
   }
 
   body {
-    background-color: var(--color-bone);
-    color: var(--color-ink);
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
+    background-color: var(--color-bone);
+    color: var(--color-obsidian);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-bone);
     outline-offset: 3px;
   }
 }
 
-/* Tactile archival paper grain */
+/* Tactile dark film grain */
 .paper-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.028;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+  mix-blend-mode: overlay;
 }
 
 /* Snappy, lightweight CSS reveals */
@@ -76,8 +76,8 @@
   opacity: 0;
   transform: translateY(14px);
   transition:
-    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-item.is-visible {
@@ -85,7 +85,7 @@
   transform: translateY(0);
 }
 
-/* Signature typography utilities */
+/* Signature Sonar typography utilities */
 .type-condensed {
   font-family: var(--font-condensed);
   font-weight: 700;
@@ -102,33 +102,35 @@
   letter-spacing: -0.01em;
 }
 
-/* Signature 13px rounded dashed tile */
+/* Inverted 13px rounded dashed tile (bone dashed hairline on obsidian) */
 .sonar-tile {
-  border: 1px dashed rgba(24, 22, 24, 0.45);
+  border: 1px dashed rgba(230, 229, 221, 0.34);
   border-radius: 13px;
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.015);
   transition:
     border-color 180ms ease,
     background-color 180ms ease;
 }
 
 .sonar-tile:hover {
-  border-color: rgba(24, 22, 24, 0.9);
-  background-color: rgba(24, 22, 24, 0.025);
+  border-color: rgba(230, 229, 221, 0.8);
+  background-color: rgba(230, 229, 221, 0.04);
 }
 
+/* Inverted high-contrast featured tile (warm bone paper surface with obsidian ink) */
 .sonar-tile-solid {
-  border: 1px solid rgba(24, 22, 24, 0.14);
+  border: 1px solid rgba(230, 229, 221, 0.9);
   border-radius: 13px;
-  background-color: #181618;
-  color: #e6e5dd;
+  background-color: #e6e5dd;
+  color: #0f0e10;
 }
 
 .sonar-media-card {
   position: relative;
   overflow: hidden;
+  border: 1px dashed rgba(230, 229, 221, 0.22);
   border-radius: 13px;
-  background-color: #181618;
+  background-color: #09080a;
 }
 
 .sonar-media-card img {
@@ -214,33 +216,33 @@
   transform: scaleY(0.32);
 }
 
-/* Rock-solid floating header surface states */
+/* Floating header states on inverted obsidian palette */
 .header-shell[data-surface="dark"] {
-  border-color: rgba(243, 242, 236, 0.38);
-  background-color: rgba(18, 17, 19, 0.52);
+  border-color: rgba(230, 229, 221, 0.32);
+  background-color: rgba(15, 14, 16, 0.52);
   color: #f3f2ec;
 }
 
 .header-shell[data-surface="light"] {
-  border-color: rgba(24, 22, 24, 0.42);
-  background-color: rgba(230, 229, 221, 0.95);
-  color: #181618;
-  box-shadow: 0 10px 30px -18px rgba(24, 22, 24, 0.25);
+  border-color: rgba(230, 229, 221, 0.42);
+  background-color: rgba(15, 14, 16, 0.92);
+  color: #f3f2ec;
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.85);
 }
 
-/* Custom minimal scrollbar matching bone ground */
+/* Custom minimal scrollbar matching obsidian ground */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #e6e5dd;
+  background: #0f0e10;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(24, 22, 24, 0.28);
+  background: rgba(230, 229, 221, 0.24);
   border-radius: 9999px;
-  border: 2px solid #e6e5dd;
+  border: 2px solid #0f0e10;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(24, 22, 24, 0.52);
+  background: rgba(230, 229, 221, 0.48);
 }
