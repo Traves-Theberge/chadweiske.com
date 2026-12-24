@@ -33,7 +33,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           class="mx-auto h-24 w-24 rounded-full border border-[#E6E5DD]/25 bg-black object-cover"
         />
         <h1 class="type-condensed mt-4 text-5xl text-[#F3F2EC]">{site.brandName}</h1>
-        <p class="mt-1 font-mono text-xs text-[#787670]">{site.handle}</p>
+        <p class="mt-1 font-mono text-xs text-stone-muted">{site.handle}</p>
         <p class="mt-2 font-mono text-xs text-[#A8A69F]">{hub.intro}</p>
 
         <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
@@ -57,7 +57,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <div class="mt-8 space-y-6">
         {hub.groups.map((group) => (
           <section data-reveal class="sonar-tile p-6">
-            <h2 class="border-b border-dashed border-[#E6E5DD]/25 pb-3 font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+            <h2 class="border-b border-dashed border-[#E6E5DD]/25 pb-3 font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
               {group.title}
             </h2>
             <div class="divide-y divide-dashed divide-[#E6E5DD]/20">

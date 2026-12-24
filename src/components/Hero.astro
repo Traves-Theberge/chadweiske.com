@@ -16,9 +16,15 @@ const {
   heroImageAlt,
   venueImage,
   brandName,
+  tagline,
   promise,
   locationNote,
 } = Astro.props;
+
+const practiceStrip = tagline
+  .split("/")
+  .map((part) => part.trim().toUpperCase())
+  .join(" · ");
 ---
 
 <section
@@ -54,7 +60,7 @@ const {
   <div class="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-12 sm:px-8 sm:pb-14">
     <div class="mb-12 text-center sm:mb-16">
       <p class="font-mono text-[10px] tracking-[0.26em] text-[#E6E5DD]/85 uppercase sm:text-xs">
-        {brandName} · AUDIO TECHNOLOGY · LIVE PRODUCTION · APPLIED AUTOMATION
+        {brandName} · {practiceStrip}
       </p>
 
       <h1 class="mx-auto mt-4 max-w-5xl text-[#F3F2EC] drop-shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
@@ -93,7 +99,7 @@ const {
             type="button"
             data-hero-frame="0"
             class="rounded-full border border-dashed border-[#E6E5DD]/60 px-2 py-0.5 text-[#F3F2EC] transition hover:bg-[#E6E5DD] hover:text-[#0F0E10]"
-            aria-label="Show FOH Console frame"
+            aria-label="01, FOH console"
           >
             01
           </button>
@@ -101,7 +107,7 @@ const {
             type="button"
             data-hero-frame="1"
             class="rounded-full border border-dashed border-[#E6E5DD]/25 px-2 py-0.5 text-[#A8A69F] transition hover:border-[#E6E5DD]/65 hover:text-[#F3F2EC]"
-            aria-label="Show Concert Hall Rig frame"
+            aria-label="02, concert hall rig"
           >
             02
           </button>

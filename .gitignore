@@ -1,10 +1,11 @@
-node_modules/
-dist/
-.astro/
-.vercel/
-.env
-.env.*
 !.env.example
 *.log
 .DS_Store
+.astro/
+.env
+.env.*
+.vercel/
 Thumbs.db
+audit-visual/
+dist/
+node_modules/

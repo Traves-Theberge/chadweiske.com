@@ -31,7 +31,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
     <div class="mx-auto max-w-[1440px] space-y-6">
       <!-- Hero Tile -->
       <div data-reveal class="sonar-tile p-7 sm:p-12">
-        <p class="font-mono text-[10px] tracking-[0.22em] text-[#787670] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.22em] text-stone-muted uppercase">
           {tech.hero.eyebrow}
         </p>
         <h1 class="mt-4 text-[#F3F2EC]">
@@ -63,6 +63,36 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           </a>
         </div>
       </div>
+
+      <article data-reveal class="sonar-tile p-7 sm:p-10">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
+          {tech.manufacturerEngagement.eyebrow}
+        </p>
+        <h2 class="type-condensed mt-3 text-4xl text-[#F3F2EC] sm:text-5xl">
+          {tech.manufacturerEngagement.title}
+        </h2>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-[#C9C7BF] sm:text-base">
+          {tech.manufacturerEngagement.lead}
+        </p>
+        <ul class="mt-5 max-w-3xl space-y-2.5 text-sm leading-relaxed text-[#A8A69F]">
+          {tech.manufacturerEngagement.bullets.map((line) => (
+            <li class="flex gap-2">
+              <span class="font-mono text-stone-muted" aria-hidden="true">
+                •
+              </span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8">
+          <a href="/?inquiry=audio-tech#brief" class="sonar-cta text-[#F3F2EC]">
+            <span class="sonar-cta-text">Open product inquiry brief</span>
+            <span class="sonar-cta-circle" aria-hidden="true">
+              <Icon name="arrow-right" class="h-3 w-3 text-[#0F0E10]" />
+            </span>
+          </a>
+        </div>
+      </article>
 
       <!-- Featured Inverted Bone-Paper Synclavier Regen Case Study -->
       <article id="synclavier" data-reveal class="sonar-tile-solid scroll-mt-24 p-7 sm:p-12">
@@ -139,7 +169,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {tech.contributions.map((item) => (
           <article data-reveal class="sonar-tile p-6 sm:p-7">
-            <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
+            <span class="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
               {item.code}
             </span>
             <h2 class="type-condensed mt-2.5 text-3xl text-[#F3F2EC]">{item.title}</h2>
@@ -151,7 +181,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <!-- Product Judgment + Engagement Windows -->
       <div class="grid gap-4 lg:grid-cols-12">
         <div data-reveal class="sonar-tile p-6 sm:p-8 lg:col-span-6">
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
             PRODUCT JUDGMENT
           </p>
           <h2 class="type-condensed mt-2 text-4xl text-[#F3F2EC]">WHAT YOU ARE HIRING FOR</h2>
@@ -195,7 +225,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             ))}
           </div>
           <div data-reveal class="sonar-tile p-6">
-            <p class="font-mono text-[10px] tracking-[0.18em] text-[#787670] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.18em] text-stone-muted uppercase">
               WORKING APPROACH
             </p>
             <p class="mt-2 text-sm leading-relaxed text-[#E6E5DD]">{tech.workingApproach}</p>

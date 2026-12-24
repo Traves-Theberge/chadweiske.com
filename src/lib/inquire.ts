@@ -145,7 +145,7 @@ export function buildInquiryEmail(
       </p>
       <p style="margin:0;font-size:14px;line-height:1.6;color:#f3f2ec;">${notesEscaped}</p>
     </div>
-    <p style="margin:20px 0 0;font-family:monospace;font-size:11px;color:#787670;">
+    <p style="margin:20px 0 0;font-family:monospace;font-size:11px;color:#94928a;">
       Hit Reply to respond directly to ${escapeHtml(data.email)}.
     </p>
   </div>`;

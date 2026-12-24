@@ -29,7 +29,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <div class="grid gap-4 lg:grid-cols-12">
         <div data-reveal class="sonar-tile flex flex-col justify-between p-7 sm:p-12 lg:col-span-8">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.22em] text-[#787670] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.22em] text-stone-muted uppercase">
               {epk.hero.eyebrow}
             </p>
             <h1 class="type-condensed mt-3 text-6xl text-[#F3F2EC] sm:text-8xl">
@@ -77,7 +77,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           <article data-reveal class="sonar-tile flex flex-col justify-between p-6 sm:p-7">
             <div>
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
+                <span class="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
                   {fmt.code}
                 </span>
                 <span class="rounded-full border border-dashed border-[#E6E5DD]/35 px-2.5 py-0.5 font-mono text-[10px] text-[#E6E5DD]">
@@ -120,7 +120,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             >
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
+                  <span class="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
                     YOUTUBE PLAYLIST
                   </span>
                   <Icon name="arrow-up-right" class="h-4 w-4 text-[#F3F2EC]" />
@@ -171,14 +171,14 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             {epk.selectedCatalog.map((rel) => (
               <div class="flex items-baseline justify-between gap-4 py-3 text-sm">
                 <span class="font-medium text-[#F3F2EC]">{rel.title}</span>
-                <span class="shrink-0 font-mono text-xs text-[#787670]">
+                <span class="shrink-0 font-mono text-xs text-stone-muted">
                   {rel.format} · {rel.year}
                 </span>
               </div>
             ))}
           </div>
 
-          <p class="mt-4 font-mono text-[11px] leading-relaxed text-[#787670]">
+          <p class="mt-4 font-mono text-[11px] leading-relaxed text-stone-muted">
             Also on Bandcamp: {epk.bandcampExtras.join(' · ')}
           </p>
 
@@ -220,7 +220,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
           </div>
 
           <div data-reveal class="sonar-tile p-6">
-            <p class="font-mono text-[10px] tracking-[0.18em] text-[#787670] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.18em] text-stone-muted uppercase">
               ARTIST BACKGROUND
             </p>
             <div class="mt-3 space-y-3 text-sm leading-relaxed text-[#A8A69F]">
