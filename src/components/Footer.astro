@@ -22,7 +22,11 @@ interface Props {
   socials: SocialLink[];
 }
 
-const { brandName, location, email, contactHubUrl, nav, socials } = Astro.props;
+const { brandName, tagline, location, email, contactHubUrl, nav, socials } = Astro.props;
+const practiceStrip = tagline
+  .split("/")
+  .map((part) => part.trim().toUpperCase())
+  .join(" · ");
 const year = new Date().getFullYear();
 ---
 
@@ -31,7 +35,7 @@ const year = new Date().getFullYear();
     <!-- Monumental Dashed Spec-Sheet Banner (Inverted) -->
     <div class="sonar-tile px-5 py-12 text-center sm:px-10 sm:py-16">
       <p class="font-mono text-[10px] tracking-[0.26em] text-[#A8A69F] uppercase">
-        LIVE SOUND · AUDIO TECHNOLOGY · APPLIED AUTOMATION
+        {practiceStrip}
       </p>
 
       <div class="mt-6 space-y-2 text-[#F3F2EC] sm:space-y-3">
@@ -61,7 +65,7 @@ const year = new Date().getFullYear();
     <!-- 3-Column Footer Directory -->
     <div class="mt-14 grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
           SERVICES
         </p>
         <ul class="mt-4 space-y-1 font-sans text-2xl leading-tight font-medium tracking-tight text-[#F3F2EC] sm:text-3xl">
@@ -74,7 +78,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="md:col-span-4">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
           DIRECT CONTACT
         </p>
         <a
@@ -111,7 +115,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="md:col-span-4">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
           SITEMAP
         </p>
         <ul class="mt-4 divide-y divide-dashed divide-[#E6E5DD]/25 border-b border-dashed border-[#E6E5DD]/25 text-sm">
@@ -122,7 +126,7 @@ const year = new Date().getFullYear();
                 class="flex items-center justify-between py-2.5 text-[#E6E5DD] transition hover:pl-2 hover:text-[#F3F2EC]"
               >
                 <span>{item.label}</span>
-                <span class="font-mono text-[10px] text-[#787670]">→</span>
+                <span class="font-mono text-[10px] text-stone-muted">→</span>
               </a>
             </li>
           ))}
@@ -132,7 +136,7 @@ const year = new Date().getFullYear();
               class="flex items-center justify-between py-2.5 text-[#E6E5DD] transition hover:pl-2 hover:text-[#F3F2EC]"
             >
               <span>Inquiry Brief</span>
-              <span class="font-mono text-[10px] text-[#787670]">→</span>
+              <span class="font-mono text-[10px] text-stone-muted">→</span>
             </a>
           </li>
         </ul>
@@ -144,7 +148,7 @@ const year = new Date().getFullYear();
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p class="type-condensed text-3xl tracking-tight text-[#F3F2EC]">{brandName}</p>
-          <p class="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-[#787670] uppercase">
+          <p class="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-stone-muted uppercase">
             © {year} · {location} · LOCAL, REMOTE &amp; TRAVEL
           </p>
         </div>

@@ -215,6 +215,12 @@ const audioTechCollection = defineCollection({
       subtitle: z.string(),
       paragraphs: z.array(z.string()),
     }),
+    manufacturerEngagement: z.object({
+      eyebrow: z.string(),
+      title: z.string(),
+      lead: z.string(),
+      bullets: z.array(z.string()),
+    }),
     contributions: z.array(
       z.object({
         code: z.string(),

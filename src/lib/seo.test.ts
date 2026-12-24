@@ -9,7 +9,7 @@ import {
 const sampleSite: SiteSeoConfig = {
   brandName: 'Chad Weiske',
   handle: '@chadweiske',
-  tagline: 'audio technology / live production / applied automation',
+  tagline: 'audio technology / live production / practical workflow automation',
   email: 'chadweiske@gmail.com',
   location: 'Dallas–Fort Worth, TX',
   siteUrl: 'https://chadweiske.com/',

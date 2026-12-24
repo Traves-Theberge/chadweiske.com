@@ -30,7 +30,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
     <div class="mx-auto max-w-[1440px] space-y-6">
       <!-- Hero Tile -->
       <div data-reveal class="sonar-tile p-7 sm:p-12">
-        <p class="font-mono text-[10px] tracking-[0.22em] text-[#787670] uppercase">
+        <p class="font-mono text-[10px] tracking-[0.22em] text-stone-muted uppercase">
           {studio.hero.eyebrow}
         </p>
         <h1 class="mt-4 text-[#F3F2EC]">
@@ -74,7 +74,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
         {studio.capabilities.map((cap) => (
           <article data-reveal class="sonar-tile flex flex-col justify-between p-6 sm:p-7">
             <div>
-              <span class="font-mono text-[10px] tracking-[0.16em] text-[#787670] uppercase">
+              <span class="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
                 {cap.code}
               </span>
               <h2 class="type-condensed mt-3 text-3xl text-[#F3F2EC]">{cap.title}</h2>
@@ -87,7 +87,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <!-- Best Fit + Remote Deliverables -->
       <div class="grid gap-4 lg:grid-cols-2">
         <div data-reveal class="sonar-tile p-6 sm:p-8">
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">BEST FIT</p>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">BEST FIT</p>
           <p class="mt-3 text-base leading-relaxed font-medium text-[#F3F2EC]">
             {studio.bestFit.lead}
           </p>
@@ -96,7 +96,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
               <li class="py-2.5">{item}</li>
             ))}
           </ul>
-          <p class="mt-4 font-mono text-xs text-[#787670]">{studio.bestFit.note}</p>
+          <p class="mt-4 font-mono text-xs text-stone-muted">{studio.bestFit.note}</p>
         </div>
 
         <div data-reveal class="sonar-tile-solid p-6 sm:p-8">
@@ -122,7 +122,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <!-- Studio Rates -->
       <div id="rates" data-reveal class="sonar-tile p-6 sm:p-10">
         <div class="border-b border-dashed border-[#E6E5DD]/25 pb-5">
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
             STUDIO PRICING
           </p>
           <h2 class="type-condensed mt-1.5 text-5xl text-[#F3F2EC]">STUDIO RATES</h2>
@@ -144,7 +144,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
       <!-- Gear & Workflow -->
       <div id="gear" class="scroll-mt-24 space-y-4">
         <div data-reveal class="sonar-tile p-6 sm:p-10">
-          <p class="font-mono text-[10px] tracking-[0.2em] text-[#787670] uppercase">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-stone-muted uppercase">
             HYBRID RIG &amp; WORKING INVENTORY
           </p>
           <h2 class="type-condensed mt-1.5 text-5xl text-[#F3F2EC]">STUDIO APPROACH &amp; GEAR</h2>
@@ -161,7 +161,7 @@ const baseUrl = site.siteUrl.replace(/\/+$/, '');
             <article data-reveal class="sonar-tile p-6 sm:p-7">
               <h3 class="type-condensed text-3xl text-[#F3F2EC]">{cat.title}</h3>
               {cat.note && (
-                <p class="mt-2 font-mono text-[11px] leading-relaxed text-[#787670]">
+                <p class="mt-2 font-mono text-[11px] leading-relaxed text-stone-muted">
                   {cat.note}
                 </p>
               )}

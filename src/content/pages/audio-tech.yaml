@@ -20,6 +20,16 @@ hero:
     - "My value is strongest where a product is musically ambitious and technically deep, but risks becoming harder to use than it needs to be. I help teams identify friction, clarify interaction, refine feature behavior, and make complex tools feel more intentional in the hands of real musicians."
     - "My background combines audio-product work, firmware and systems analysis, synthesizer workflows, live sound, recording, sound design, automation, and musician-facing technical communication."
 
+manufacturerEngagement:
+  eyebrow: "For manufacturers & product teams"
+  title: "How teams work with me"
+  lead: "Contract firmware, product-systems, and musician-facing UX work for instruments, plugins, and hybrid tools—usually in scoped phases with clear milestones rather than open-ended staff augmentation."
+  bullets:
+    - "Start with a short discovery conversation, then a written scope tied to deliverables (analysis, workflow review, feature definition, release-readiness, or demo support)."
+    - "Remote-first collaboration with your engineering and product leads; on-site time only when hardware validation or live demos require it."
+    - "Public case studies cover approved, non-confidential material only; unreleased product detail stays under NDA."
+    - "Use the home inquiry brief, choose Audio Technology / Software, and include product stage, timeline, and the friction you want reduced."
+
 contributions:
   - code: "UX 01"
     title: "Product behavior + feature definition"
